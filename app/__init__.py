@@ -23,25 +23,33 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
-    # Inisialisasi Database dengan uji koneksi MySQL -> Fallback SQLite
+    # Inisialisasi Database MySQL (Primary)
     try:
-        # Coba inisialisasi koneksi MySQL
         import pymysql
         conn = pymysql.connect(
             host=app.config['MYSQL_HOST'],
             user=app.config['MYSQL_USER'],
             password=app.config['MYSQL_PASSWORD'],
             port=app.config['MYSQL_PORT'],
-            connect_timeout=2
+            connect_timeout=3
         )
         with conn.cursor() as cursor:
-            cursor.execute(f"CREATE DATABASE IF NOT EXISTS `{app.config['MYSQL_DB']}` CHARACTER SET utf8mb4;")
+            cursor.execute(
+                f"CREATE DATABASE IF NOT EXISTS `{app.config['MYSQL_DB']}` "
+                "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+            )
         conn.close()
         print(f"[Database] Terhubung ke MySQL server ({app.config['MYSQL_HOST']}:{app.config['MYSQL_PORT']}). Database: {app.config['MYSQL_DB']}")
     except Exception as e:
-        print(f"[Database] MySQL server tidak terdeteksi ({e}).")
-        print(f"[Database] Mengalihkan ke SQLite bersama Laravel ({app.config.get('SQLITE_PATH')}) demi kelancaran aplikasi...")
-        app.config['SQLALCHEMY_DATABASE_URI'] = app.config['SQLITE_URI']
+        if os.environ.get('ALLOW_SQLITE_FALLBACK') == '1':
+            print(f"[Database] MySQL server tidak terdeteksi ({e}).")
+            print(f"[Database] Mengalihkan ke SQLite ({app.config.get('SQLITE_PATH')}) karena ALLOW_SQLITE_FALLBACK=1...")
+            app.config['SQLALCHEMY_DATABASE_URI'] = app.config['SQLITE_URI']
+        else:
+            raise RuntimeError(
+                f"Gagal terhubung ke MySQL ({app.config['MYSQL_HOST']}:{app.config['MYSQL_PORT']}/{app.config['MYSQL_DB']}): {e}. "
+                "Pastikan MySQL di Laragon sudah menyala atau jalankan melalui run_all.bat."
+            ) from e
 
     db.init_app(app)
     login_manager.init_app(app)

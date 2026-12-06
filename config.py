@@ -25,9 +25,8 @@ class Config:
     DATASET_DIR = os.path.join(BASE_DIR, 'dataset')
     SNAPSHOTS_DIR = os.path.join(BASE_DIR, 'app', 'static', 'snapshots')
 
-    # Konfigurasi Database: Prioritas MySQL (XAMPP / Laragon default: root tanpa password)
-    # Jika koneksi MySQL gagal, aplikasi otomatis beralih ke SQLite bersama Web Laravel.
-    MYSQL_HOST = os.environ.get('MYSQL_HOST', 'localhost')
+    # Konfigurasi Database: MySQL Utama (Laragon / XAMPP default: root tanpa password)
+    MYSQL_HOST = os.environ.get('MYSQL_HOST', '127.0.0.1')
     MYSQL_PORT = int(os.environ.get('MYSQL_PORT', 3306))
     MYSQL_USER = os.environ.get('MYSQL_USER', 'root')
     MYSQL_PASSWORD = os.environ.get('MYSQL_PASSWORD', '')

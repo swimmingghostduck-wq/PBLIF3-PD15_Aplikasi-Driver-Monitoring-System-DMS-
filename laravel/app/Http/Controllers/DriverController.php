@@ -141,7 +141,7 @@ class DriverController extends Controller
         'vehicle_brand' => 'nullable|string|max:100',
         'vehicle_model' => 'nullable|string|max:100',
         'vehicle_plate' => 'nullable|string|max:20',
-        'vehicle_year' => 'nullable|integer|min:1900|max:' . date('Y'),
+        'vehicle_year' => 'nullable|integer|min:1901|max:' . date('Y'),
     ]);
 
     $user->update($validated);
