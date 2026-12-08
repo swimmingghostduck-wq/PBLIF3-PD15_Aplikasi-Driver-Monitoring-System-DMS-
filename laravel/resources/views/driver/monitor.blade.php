@@ -129,12 +129,12 @@
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Status Kamera:</span>
+                    <span class="text-xs font-semibold text-black uppercase tracking-wider">Status Kamera:</span>
                     <span id="camStatusBadge" class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                         Menunggu Izin Akses...
                     </span>
                 </div>
-                <div class="text-xs text-slate-500 mt-0.5" id="camDetailText">
+                <div class="text-xs text-black mt-0.5" id="camDetailText">
                     Klik tombol untuk meminta izin akses webcam laptop Anda.
                 </div>
             </div>
@@ -1198,7 +1198,7 @@
         smoothedRightEye = null;
 
         // Reset UI status
-        camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-400 border border-slate-700";
+        camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-white border border-slate-700";
         camStatusBadge.innerText = "Kamera Mati (Off)";
         camStatusIcon.className = "w-10 h-10 rounded-xl bg-slate-700 text-slate-400 flex items-center justify-center text-xl";
         camDetailText.innerText = "Kamera dinonaktifkan. Klik 'Nyalakan Kamera' untuk memulai pemantauan.";
