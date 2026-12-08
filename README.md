@@ -4,7 +4,7 @@
 Sistem Pemantauan Pengemudi (*Driver Monitoring System*) berbasis AI dan Computer Vision real-time untuk mendeteksi kondisi kantuk (*drowsiness*) dan ketidakfokusan pengemudi menggunakan kamera/webcam. 
 
 Aplikasi ini menggunakan arsitektur hybrid modern:
-- **Fullstack Web & Dashboard Admin (Laravel 12 / PHP 8.5+ & Blade)**: Menangani antarmuka operasional utilitarian bergaya Linear/Vercel (*anti-AI slop*), autentikasi, otorisasi peran, manajemen data pengemudi, log insiden, dan audit forensik.
+- **Fullstack Web & Dashboard Admin (Laravel 13 / PHP 8.3+ & Blade)**: Menangani antarmuka operasional utilitarian bergaya Linear/Vercel (*anti-AI slop*), autentikasi, otorisasi peran, manajemen data pengemudi, log insiden, dan audit forensik.
 - **AI & Computer Vision Microservice (Python & MediaPipe)**: Menangani deteksi wajah real-time (468 landmark), kalkulasi EAR/MAR, estimasi Head Pose (Yaw/Pitch), klasifikasi Random Forest kustom, serta streaming video feed.
 - **Training Suite Mandiri**: Alat mandiri untuk merekam dataset wajah dan melatih ulang model AI kustom.
 
@@ -56,10 +56,11 @@ PBLIF3-PD15_Aplikasi-Driver-Monitoring-System-DMS-/
 │   │   ├── admin/                # dashboard, alerts, drivers, models, profile
 │   │   ├── auth/                 # login, register
 │   │   ├── driver/               # dashboard, monitor (Webcam HUD)
-│   │   └── layouts/              # admin.blade.php (Hairstyle hairline borders)
-│   ├── routes/web.php            # 25 Web Routes aplikasi
+│   │   └── layouts/              # admin.blade.php & driver.blade.php
+│   ├── routes/web.php            # Web Routes aplikasi
 │   ├── public/snapshots/         # Foto bukti rekaman insiden kamera
 │   └── tests/Feature/            # Automated Feature & Web Tests (PHPUnit)
+├── app/                           # Service API Flask (routes auth, admin, driver & SQLAlchemy models)
 ├── dms_core/                      # Core Engine Computer Vision & AI
 │   ├── detector.py                # MediaPipe Face Mesh, EAR, MAR, Head Pose (solvePnP)
 │   ├── classifier.py              # Inferensi Model Custom (Scikit-Learn/PyTorch)
@@ -73,7 +74,9 @@ PBLIF3-PD15_Aplikasi-Driver-Monitoring-System-DMS-/
 │   └── evaluate.py                # Evaluasi akurasi & generator Confusion Matrix PNG
 ├── dataset/                       # File dataset CSV dan data rekaman fitur
 ├── models/                        # Bobot model terlatih (.joblib) & gambar confusion matrix
+├── config.py                      # Konfigurasi aplikasi & koneksi database MySQL/SQLite
 ├── run.py                         # Skrip peluncur Service API & Deteksi AI (Python Flask)
+├── run_all.bat                    # Skrip peluncur terpadu (MySQL Laragon + AI + Laravel)
 └── requirements.txt               # Dependensi pustaka Python
 ```
 
@@ -90,7 +93,7 @@ Sistem ini terdiri dari dua komponen yang saling terhubung:
 ### Langkah 1: Persiapan Lingkungan
 
 Pastikan laptop Anda telah terpasang:
-- **Laragon / PHP 8.2+** (dengan Composer)
+- **Laragon / PHP 8.3+** (dengan Composer & MySQL)
 - **Python 3.10 atau 3.11** (rekomendasi terbaik untuk MediaPipe)
 - **Webcam** (kamera bawaan laptop atau USB webcam)
 
@@ -166,7 +169,7 @@ Database telah dilengkapi akun bawaan untuk pengujian langsung:
 | Peran | Username | Password | Deskripsi |
 |---|---|---|---|
 | **Administrator** | `admin` | `admin123` | Akses penuh dashboard analitik, kelola pengemudi, riwayat peringatan, dan evaluasi model AI |
-| **Driver Utama** | `apri` *(atau `driver`)* | `driver123` | Akses monitoring kabin real-time, HUD webcam, dan riwayat berkendara |
+| **Driver Utama** | `apri` | `driver123` | Akses monitoring kabin real-time, HUD webcam, dan riwayat berkendara |
 | **Driver Rekan** | `nayla` | `driver123` | Akun pengemudi kedua untuk pengujian multi-driver |
 
 ---
@@ -180,7 +183,7 @@ cd laravel
 php artisan test
 ```
 
-Semua 10 skenario pengujian fitur (`DmsWebTest` & `ExampleTest`) akan berjalan dan menghasilkan status **PASSED (100%)**.
+Seluruh 17 skenario pengujian fitur (`DmsWebTest` & `ExampleTest`) akan berjalan dan menghasilkan status **PASSED (100%)**.
 
 ---
 
@@ -221,5 +224,5 @@ Grafik matriks konfusi HD tersimpan di `models/confusion_matrix.png` dan dapat l
      Stop-Process -Name python, pythonw -Force -ErrorAction SilentlyContinue
      ```
 2. **Koneksi Database:**
-   - Secara default Laravel menggunakan SQLite (`database/database.sqlite`) yang sudah siap pakai tanpa konfigurasi tambahan.
-   - Jika ingin menggunakan MySQL di Laragon: cukup ubah `DB_CONNECTION=mysql` di file `laravel/.env`, nyalakan MySQL di Laragon, lalu jalankan `php artisan migrate --seed`.
+   - Secara default Laravel dan Service AI Python terhubung ke MySQL Laragon (`DB_CONNECTION=mysql`, database `dms_db` di `127.0.0.1:3306`).
+   - Pastikan layanan MySQL di Laragon aktif (atau jalankan `run_all.bat` yang otomatis menyalakan MySQL), lalu jalankan `php artisan migrate --seed` bila melakukan setup awal dari nol.
