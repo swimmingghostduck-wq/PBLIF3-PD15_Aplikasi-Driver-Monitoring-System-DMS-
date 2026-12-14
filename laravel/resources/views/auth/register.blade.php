@@ -16,8 +16,9 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-                        heading: ['Poppins', 'Inter', 'ui-sans-serif', 'sans-serif']
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        heading: ['Poppins', 'Inter', 'ui-sans-serif', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace']
                     },
                     colors: {
                         primary: '#2563EB',

@@ -17,7 +17,7 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                        heading: ['Poppins', 'ui-sans-serif', 'sans-serif'],
+                        heading: ['Poppins', 'Inter', 'ui-sans-serif', 'sans-serif'],
                         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace']
                     },
                     colors: {
