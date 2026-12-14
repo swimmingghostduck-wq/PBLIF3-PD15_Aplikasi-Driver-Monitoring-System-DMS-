@@ -414,7 +414,7 @@
             </div>
         </div>
 
-        <div class="cluster-grid" id="clusterGrid">
+        <div class="cluster-grid" id="clusterGrid" data-layout="side">
 
             <!-- ===== CAM 1: Kamera Pengemudi (utama di awal) ===== -->
             <section id="tileDriver" class="cam-tile is-main" data-slot="main" data-title="Kamera Pengemudi" aria-label="Kamera Pengemudi">
@@ -954,7 +954,6 @@
                     <button type="button" onclick="closeTutorial()" class="px-3 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer">Lewati</button>
                     <button id="tutNext" type="button" onclick="tutorialNext()" class="px-4 py-2 text-xs font-bold text-white bg-blue-600 rounded-xl hover:bg-blue-700 cursor-pointer">Berikutnya</button>
                 </div>
-            </div>
             </div>
         </div>
     </div>
