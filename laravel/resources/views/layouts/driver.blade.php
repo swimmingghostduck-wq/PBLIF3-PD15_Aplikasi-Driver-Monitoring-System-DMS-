@@ -298,8 +298,8 @@
             position: relative;
             display: inline-flex;
             align-items: center;
-            height: 44px;
-            padding: 0 12px;
+            height: 100%;
+            padding: 0 14px;
             font-size: 14px;
             font-weight: 500;
             color: var(--p-muted);
@@ -314,8 +314,8 @@
         .ds-nav-link[aria-current="page"]::after {
             content: "";
             position: absolute;
-            left: 12px;
-            right: 12px;
+            left: 14px;
+            right: 14px;
             bottom: 0;
             height: 2px;
             background-color: var(--p-action);
@@ -354,21 +354,21 @@
 
     <!-- Fixed-height Opaque Header with 1px Hairline -->
     <header class="sticky top-0 z-40 border-b" style="background-color: var(--p-card); border-color: var(--p-line);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
             <a class="skip-link" href="#main-content">Lewati ke konten</a>
 
             <!-- Brand Mark -->
-            <a href="{{ route('driver.monitor') }}" class="flex items-center gap-3 no-underline" aria-label="DriveSafe — Kamera Monitoring">
+            <a href="{{ route('driver.monitor') }}" class="flex items-center gap-2.5 no-underline shrink-0" aria-label="DriveSafe — Kamera Monitoring">
                 <img src="{{ asset('logo.svg') }}" alt="DriveSafe" class="w-8 h-8 shrink-0">
                 <div class="leading-tight">
-                    <span class="font-semibold text-[17px] tracking-tight block" style="color: var(--p-ink);">DriveSafe</span>
-                    <span class="text-[12px] font-mono hidden sm:block" style="color: var(--p-muted);">Driver Monitoring</span>
+                    <span class="font-heading font-semibold text-[16px] tracking-tight block" style="color: var(--p-ink);">DriveSafe</span>
+                    <span class="text-[11px] font-mono hidden sm:block" style="color: var(--p-muted);">Driver Monitoring</span>
                 </div>
             </a>
 
             @auth
             <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
+            <nav class="hidden md:flex items-center gap-1 h-full" aria-label="Navigasi utama">
                 @if(Auth::user()->isAdmin())
                     <a href="{{ route('admin.dashboard') }}" class="ds-nav-link" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Dashboard</a>
                     <a href="{{ route('admin.manage_drivers') }}" class="ds-nav-link" @if(request()->routeIs('admin.manage_drivers')) aria-current="page" @endif>Pengemudi</a>
@@ -381,8 +381,9 @@
             </nav>
 
             <!-- Desktop Right Action -->
-            <div class="hidden md:flex items-center gap-3">
-                <span class="text-[13px] font-medium truncate max-w-[160px]" style="color: var(--p-muted);">{{ Auth::user()->full_name }}</span>
+            <div class="hidden md:flex items-center gap-3 shrink-0">
+                <span class="text-[13px] font-medium truncate max-w-[180px]" style="color: var(--p-muted);">{{ Auth::user()->full_name }}</span>
+                <span class="h-4 w-px" style="background-color: var(--p-line);" aria-hidden="true"></span>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf
                     <button type="submit" class="ds-btn ds-btn-secondary ds-btn-sm">
@@ -491,7 +492,7 @@
     @endif
 
     <!-- Main Content -->
-    <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+    <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 w-full">
         @yield('content')
     </main>
 

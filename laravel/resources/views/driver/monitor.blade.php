@@ -2,22 +2,22 @@
 @section('title', 'Monitoring Pengemudi Real-Time - DriveSafe DMS')
 
 @section('content')
-<div class="space-y-10">
+<div class="space-y-6">
     <!-- Hero / Layar Persiapan Kamera -->
-    <section id="welcomeSection" class="ds-card overflow-hidden p-6 sm:p-10 lg:p-12 ds-enter">
+    <section id="welcomeSection" class="ds-card overflow-hidden p-6 sm:p-8 lg:p-10 ds-enter">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div class="lg:col-span-7 space-y-5">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium border"
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium border"
                      style="background-color: var(--p-bg); border-color: var(--p-line); color: var(--p-muted);">
                     <span class="w-2 h-2 rounded-full" style="background-color: var(--p-action);"></span>
                     <span>Pemantauan Kabin AI &middot; WebRTC</span>
                 </div>
 
-                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.035em] leading-[1.12]" style="color: var(--p-ink);">
+                <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-heading font-semibold tracking-[-0.03em] leading-[1.14]" style="color: var(--p-ink);">
                     Pemantauan kewaspadaan pengemudi secara real-time.
                 </h1>
 
-                <p class="text-base leading-relaxed max-w-xl" style="color: var(--p-muted);">
+                <p class="text-[15px] sm:text-base leading-relaxed max-w-xl" style="color: var(--p-muted);">
                     DriveSafe membaca rasio kedipan mata (EAR &lt; 0.220), bukaan mulut, arah pandangan kepala, serta jarak objek jalan langsung dari kamera browser Anda.
                 </p>
 
@@ -33,15 +33,30 @@
                     </button>
                 </div>
 
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t" style="border-color: var(--p-line);">
+                    <div>
+                        <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--p-muted);">Deteksi Kantuk</div>
+                        <div class="text-[13px] font-semibold mt-0.5 tabular-nums" style="color: var(--p-ink);">EAR &lt; 0.220</div>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--p-muted);">Indikator Menguap</div>
+                        <div class="text-[13px] font-semibold mt-0.5 tabular-nums" style="color: var(--p-ink);">MAR &gt; 0.650</div>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--p-muted);">Kamera Jalan</div>
+                        <div class="text-[13px] font-semibold mt-0.5" style="color: var(--p-ink);">Deteksi Jarak Objek</div>
+                    </div>
+                </div>
+
                 <p class="text-[13px]" style="color: var(--p-muted);">
-                    Browser akan meminta izin akses kamera untuk {{ Auth::user()->full_name }}. Pilih &ldquo;Izinkan&rdquo; saat dialog muncul.
+                    Browser akan meminta izin akses kamera untuk <strong style="color: var(--p-ink);">{{ Auth::user()->full_name }}</strong>. Pilih &ldquo;Izinkan&rdquo; saat dialog muncul.
                 </p>
             </div>
 
             <!-- Live Product UI Preview Frame -->
             <div class="lg:col-span-5 ds-enter ds-enter-d1">
                 <div class="rounded-[14px] border overflow-hidden" style="background-color: var(--p-bg); border-color: var(--p-line);">
-                    <div class="px-4 py-3 border-b flex items-center justify-between text-xs font-mono"
+                    <div class="px-4 py-2.5 border-b flex items-center justify-between text-xs font-mono"
                          style="background-color: var(--p-card); border-color: var(--p-line); color: var(--p-muted);">
                         <span class="flex items-center gap-2 font-semibold" style="color: var(--p-ink);">
                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -50,11 +65,22 @@
                         <span>640&times;480 &middot; MediaPipe</span>
                     </div>
                     <div class="p-4 space-y-3">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="p-2.5 rounded-[10px] border flex items-center justify-between" style="background-color: var(--p-card); border-color: var(--p-line);">
+                                <span class="text-[11px] font-mono font-semibold" style="color: var(--p-ink);">CAM 1 Pengemudi</span>
+                                <span class="w-2 h-2 rounded-full" style="background-color: var(--p-action);"></span>
+                            </div>
+                            <div class="p-2.5 rounded-[10px] border flex items-center justify-between" style="background-color: var(--p-card); border-color: var(--p-line);">
+                                <span class="text-[11px] font-mono font-semibold" style="color: var(--p-muted);">CAM 2 Objek</span>
+                                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                            </div>
+                        </div>
+
                         <div class="p-3.5 rounded-[10px] border flex items-center justify-between"
                              style="background-color: var(--p-card); border-color: var(--p-line);">
                             <div>
                                 <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--p-muted);">Status Kewaspadaan</div>
-                                <div class="text-lg font-semibold mt-0.5 text-emerald-600">TERJAGA</div>
+                                <div class="text-lg font-heading font-semibold mt-0.5 text-emerald-600">TERJAGA</div>
                             </div>
                             <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                                 Fokus Depan
@@ -82,20 +108,21 @@
     </section>
 
     <!-- ====== BAGIAN KAMERA (tersembunyi sampai tombol Aktifkan Kamera diklik) ====== -->
-    <div id="cameraSection" class="hidden space-y-5">
+    <div id="cameraSection" class="hidden space-y-4">
     <!-- Header Ringkasan Status & Kontrol Kamera -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b gap-4" style="border-color: var(--p-line);">
-        <div>
-            <h1 class="text-2xl font-semibold tracking-[-0.025em] flex items-center gap-2.5" style="color: var(--p-ink);">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-3.5 border-b gap-3" style="border-color: var(--p-line);">
+        <div class="min-w-0">
+            <h1 class="text-xl sm:text-2xl font-heading font-semibold tracking-[-0.025em] flex items-center gap-2.5" style="color: var(--p-ink);">
                 <span>Pemantauan Kamera Real-Time</span>
-                <span id="liveBadge" class="flex h-2.5 w-2.5 relative">
+                <span id="liveBadge" class="flex h-2.5 w-2.5 relative shrink-0">
                     <span id="livePing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 hidden"></span>
                     <span id="liveDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-slate-400"></span>
                 </span>
             </h1>
-            <p class="text-sm mt-1" style="color: var(--p-muted);">
-                Pengemudi: <strong style="color: var(--p-ink);">{{ Auth::user()->full_name }}</strong>
-                &middot; Mode: <span class="font-mono font-medium" style="color: var(--p-action);" id="modeText">Kamera Browser (WebRTC)</span>
+            <p class="text-[13px] mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5" style="color: var(--p-muted);">
+                <span>Pengemudi: <strong class="font-semibold" style="color: var(--p-ink);">{{ Auth::user()->full_name }}</strong></span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Mode: <span class="font-mono font-medium" style="color: var(--p-action);" id="modeText">Kamera Browser (WebRTC)</span></span>
             </p>
         </div>
 
@@ -129,8 +156,8 @@
     </div>
 
     <!-- Panel Izin & Pemilihan Perangkat Webcam -->
-    <div class="ds-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex items-center gap-3.5">
+    <div class="ds-card p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+        <div class="flex items-center gap-3">
             <div id="camStatusIcon" class="w-10 h-10 rounded-[10px] bg-slate-100 text-slate-700 flex items-center justify-center border border-slate-200 shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
@@ -138,7 +165,7 @@
             </div>
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs font-mono font-medium uppercase tracking-wider" style="color: var(--p-muted);">Status Kamera</span>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Status Kamera</span>
                     <span id="camStatusBadge" class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                         Menunggu Izin Akses...
                     </span>
@@ -149,10 +176,10 @@
             </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
             <label for="cameraSelect" class="sr-only">Pilih perangkat kamera</label>
             <select id="cameraSelect" onchange="switchCamera()"
-                    class="h-10 bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-[10px] px-3 focus:outline-none transition">
+                    class="h-10 bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium rounded-[10px] px-3 focus:outline-none transition">
                 <option value="">Mencari kamera aktif...</option>
             </select>
 
@@ -224,11 +251,11 @@
     .cam-tile {
         display: flex; flex-direction: column;
         min-width: 0; min-height: 0;
-        border: 2px solid var(--ds-border, #E2E8F0); border-radius: 16px;
-        overflow: hidden; background: var(--ds-card, #fff);
-        transition: border-color .15s ease, box-shadow .15s ease;
+        border: 1px solid var(--p-line); border-radius: var(--r-md, 12px);
+        overflow: hidden; background: var(--p-card, #fff);
+        transition: border-color .15s ease;
     }
-    .cam-tile.is-main { border-color: var(--ac-600, #2563EB); }   /* garis biru = kamera utama */
+    .cam-tile.is-main { border: 2px solid var(--p-action, #1f2de6); }   /* garis aksen = kamera utama */
     .cam-tile > .tile-head,
     .cam-tile > .tile-foot,
     .cam-tile > .tile-controls { flex: none; }
@@ -374,40 +401,46 @@
     .fs-dot.active { background: var(--ac-600, #2563EB); width: 24px; }
     </style>
 
-    <div id="cameraCluster" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3 sm:p-4">
+    <div id="cameraCluster" class="ds-card p-3 sm:p-4">
 
         <!-- Alert Banner Darurat (muncul otomatis saat kantuk/distraksi terdeteksi) -->
-        <div id="alarmBanner" class="hidden p-4 rounded-2xl bg-red-600 text-white shadow-xl alarm-pulsing flex items-center justify-between">
-            <div class="flex items-center space-x-4">
-                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-white shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                    </svg>
-                </div>
-                <div>
-                    <h3 id="alarmTitle" class="text-lg font-extrabold uppercase tracking-wide font-heading">PERINGATAN BAHAYA</h3>
-                    <p id="alarmDesc" class="text-sm text-red-100 font-medium font-sans">Pengemudi terdeteksi mengantuk! Segera buka mata Anda.</p>
-                </div>
+        <div id="alarmBanner" class="hidden p-4 rounded-[12px] bg-red-600 text-white alarm-pulsing flex items-center gap-4">
+            <div class="w-11 h-11 bg-white/20 rounded-[10px] flex items-center justify-center text-white shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
             </div>
-            <span class="px-3 py-1 bg-black/40 rounded-lg text-xs font-mono font-bold">NFR-03 REAL-TIME</span>
+            <div class="min-w-0">
+                <h3 id="alarmTitle" class="text-base sm:text-lg font-heading font-bold uppercase tracking-wide">PERINGATAN BAHAYA</h3>
+                <p id="alarmDesc" class="text-sm text-red-100 font-medium font-sans mt-0.5">Pengemudi terdeteksi mengantuk! Segera buka mata Anda.</p>
+            </div>
         </div>
 
         <!-- Toolbar klaster -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Kamera</h2>
-            <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+            <h2 class="text-xs font-mono font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Klaster Kamera</h2>
+            <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="openSettings()" title="Pengaturan" aria-label="Pengaturan"
-                        class="w-9 h-9 flex items-center justify-center bg-white hover:bg-slate-50 text-slate-700 rounded-xl border border-slate-300 transition cursor-pointer">&#9881;</button>
+                        class="h-9 w-9 flex items-center justify-center rounded-[10px] border transition cursor-pointer bg-white hover:bg-slate-50"
+                        style="border-color: var(--p-line); color: var(--p-ink);">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
                 <button type="button" id="addCamBtn" onclick="addCamera()"
-                        class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl border border-blue-200 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                        class="h-9 px-3 rounded-[10px] text-xs font-semibold border transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        style="background-color: var(--p-action-soft); border-color: rgba(var(--p-action-rgb), 0.25); color: var(--p-action);">
                     + Tambah Kamera <span id="addCamCount" class="font-mono font-medium"></span>
                 </button>
                 <button type="button" id="swapBtn" onclick="swapCameras()"
-                        class="px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 transition cursor-pointer">
+                        class="h-9 px-3 bg-white hover:bg-slate-50 text-xs font-semibold rounded-[10px] border transition cursor-pointer"
+                        style="border-color: var(--p-line); color: var(--p-ink);">
                     &#8646; Tukar Kamera Utama
                 </button>
                 <button type="button" id="fsBtn" onclick="toggleClusterFullscreen()" aria-pressed="false"
-                        class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition cursor-pointer flex items-center gap-1.5">
+                        class="h-9 px-3.5 text-xs font-semibold rounded-[10px] transition cursor-pointer flex items-center gap-1.5"
+                        style="background-color: var(--p-action); color: var(--p-action-ink);">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"></path></svg>
                     <span id="fsText">Layar Penuh</span>
                 </button>
@@ -547,32 +580,32 @@
                 </div>
                 <div class="detail-body space-y-4">
                     <!-- Kartu Status Utama -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
-                        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Status Kewaspadaan Saat Ini</h3>
-                        <div class="flex items-center justify-between">
+                    <div class="bg-white p-4 rounded-[12px] border border-slate-200">
+                        <h3 class="text-[11px] font-mono font-semibold text-slate-500 uppercase tracking-wider mb-3">Status Kewaspadaan Saat Ini</h3>
+                        <div class="flex items-center justify-between gap-3">
                             <div>
-                                <div id="statusText" class="text-2xl font-extrabold text-slate-800 font-heading">STANDBY</div>
+                                <div id="statusText" class="text-2xl font-bold text-slate-800 font-heading tracking-tight">STANDBY</div>
                                 <p id="statusSub" class="text-xs text-slate-500 mt-0.5">Menunggu kamera aktif</p>
                             </div>
-                            <div id="statusIcon" class="w-14 h-14 rounded-2xl bg-slate-700 text-white flex items-center justify-center shrink-0">
-                                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+                            <div id="statusIcon" class="w-12 h-12 rounded-[10px] bg-slate-700 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                                 </svg>
                             </div>
                         </div>
-                        <div class="mt-4 pt-4 border-t border-slate-100">
-                            <div class="flex justify-between text-xs mb-1">
-                                <span class="text-slate-600 font-medium">Skor Tingkat Kantuk:</span>
-                                <span id="drowsyScoreText" class="font-bold text-slate-800">0%</span>
+                        <div class="mt-4 pt-3.5 border-t border-slate-100">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-600 font-medium">Skor Tingkat Kantuk</span>
+                                <span id="drowsyScoreText" class="font-mono font-semibold tabular-nums text-slate-800">0%</span>
                             </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-                                <div id="drowsyScoreBar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                                <div id="drowsyScoreBar" class="h-2 rounded-full transition-all duration-300" style="width: 0%; background-color: var(--p-action);"></div>
                             </div>
                         </div>
                         <div class="mt-3">
-                            <div class="flex justify-between text-xs mb-1">
-                                <span class="text-slate-600 font-medium">Indikator Menoleh (Distraksi):</span>
-                                <span id="distractScoreText" class="font-bold text-slate-800">0%</span>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-600 font-medium">Indikator Menoleh (Distraksi)</span>
+                                <span id="distractScoreText" class="font-mono font-semibold tabular-nums text-slate-800">0%</span>
                             </div>
                             <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                                 <div id="distractScoreBar" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -581,7 +614,7 @@
                     </div>
 
                     <!-- Kartu Metrik Geometris Wajah -->
-                    <div class="bg-white p-4 rounded-[14px] border border-slate-200 space-y-4">
+                    <div class="bg-white p-4 rounded-[12px] border border-slate-200 space-y-3.5">
                         <h3 class="text-xs font-mono font-semibold text-slate-500 uppercase tracking-wider">Metrik Landmark MediaPipe</h3>
                         <div>
                             <div class="flex justify-between items-center text-xs mb-1">
@@ -1168,7 +1201,7 @@
         initAudioContext();
         permissionDeniedNotice.classList.add('hidden');
 
-        camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-900/60 text-amber-300 border border-amber-700";
+        camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200";
         camStatusBadge.innerText = "Meminta Izin Browser...";
         camDetailText.innerText = "Silakan klik 'Allow / Izinkan' pada pop-up browser.";
 
@@ -1204,14 +1237,14 @@
             });
 
             // Update UI status sukses
-            camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-emerald-900/60 text-emerald-300 border border-emerald-700";
+            camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
             camStatusBadge.innerText = "Kamera Aktif (On)";
-            camStatusIcon.className = "w-10 h-10 rounded-xl bg-emerald-600/30 text-emerald-400 flex items-center justify-center text-xl";
+            camStatusIcon.className = "w-10 h-10 rounded-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0";
             camDetailText.innerText = "Webcam terhubung dan mengirim frame ke AI detector.";
 
             // Ubah tombol toggle menjadi merah (Matikan Kamera)
-            toggleCamBtn.className = "px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-rose-600/20 transition flex items-center gap-2";
-            toggleCamIcon.className = "w-2 h-2 rounded-full bg-red-300";
+            toggleCamBtn.className = "ds-btn ds-btn-sm bg-rose-600 hover:bg-rose-700 text-white border border-rose-600";
+            toggleCamIcon.className = "w-2 h-2 rounded-full bg-white/90";
             toggleCamText.innerText = "Matikan Kamera";
 
             standbyPlaceholder.classList.add('hidden');
@@ -1233,14 +1266,14 @@
 
         } catch (err) {
             console.error("Gagal mendapatkan izin webcam:", err);
-            camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-red-900/60 text-red-300 border border-red-700";
+            camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-red-50 text-red-700 border border-red-200";
             camStatusBadge.innerText = "Izin Ditolak / Kamera Sibuk";
-            camStatusIcon.className = "w-10 h-10 rounded-xl bg-red-600/30 text-red-400 flex items-center justify-center text-xl";
+            camStatusIcon.className = "w-10 h-10 rounded-[10px] bg-red-50 text-red-700 border border-red-200 flex items-center justify-center shrink-0";
             camDetailText.innerText = "Browser tidak diizinkan membuka kamera atau webcam sedang dipakai aplikasi lain.";
             standbyPlaceholder.classList.add('hidden');
             permissionDeniedNotice.classList.remove('hidden');
 
-            toggleCamBtn.className = "px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center gap-2";
+            toggleCamBtn.className = "ds-btn ds-btn-primary ds-btn-sm";
             toggleCamIcon.className = "w-2 h-2 rounded-full bg-white/80";
             toggleCamText.innerText = "Coba Nyalakan Lagi";
         }
@@ -1270,12 +1303,12 @@
         smoothedRightEye = null;
 
         // Reset UI status
-        camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-white border border-slate-700";
+        camStatusBadge.className = "text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-700 border border-slate-200";
         camStatusBadge.innerText = "Kamera Mati (Off)";
-        camStatusIcon.className = "w-10 h-10 rounded-xl bg-slate-700 text-slate-400 flex items-center justify-center text-xl";
+        camStatusIcon.className = "w-10 h-10 rounded-[10px] bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shrink-0";
         camDetailText.innerText = "Kamera dinonaktifkan. Klik 'Nyalakan Kamera' untuk memulai pemantauan.";
 
-        toggleCamBtn.className = "px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center gap-2";
+        toggleCamBtn.className = "ds-btn ds-btn-primary ds-btn-sm";
         toggleCamIcon.className = "w-2 h-2 rounded-full bg-white/80";
         toggleCamText.innerText = "Nyalakan Kamera";
 
