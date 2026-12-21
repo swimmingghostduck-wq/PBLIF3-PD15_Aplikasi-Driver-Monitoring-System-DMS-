@@ -136,12 +136,6 @@ class DriverController extends Controller
         'username' => 'required|string|max:50|unique:users,username,' . $user->id,
         'email' => 'nullable|email|max:255|unique:users,email,' . $user->id,
         'nim_nik' => 'nullable|string|max:30',
-
-        'vehicle_type' => 'nullable|string|max:50',
-        'vehicle_brand' => 'nullable|string|max:100',
-        'vehicle_model' => 'nullable|string|max:100',
-        'vehicle_plate' => 'nullable|string|max:20',
-        'vehicle_year' => 'nullable|integer|min:1901|max:' . date('Y'),
     ]);
 
     $user->update($validated);

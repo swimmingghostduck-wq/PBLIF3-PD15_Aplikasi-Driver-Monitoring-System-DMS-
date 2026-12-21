@@ -83,68 +83,6 @@
                     </div>
                 </dl>
             </section>
-
-            <!-- Vehicle Details Card -->
-            <section class="ds-card overflow-hidden">
-                <div class="px-6 py-4 border-b flex items-center justify-between gap-4" style="border-color: var(--p-line); background-color: var(--p-bg);">
-                    <div class="flex items-center gap-3">
-                        <svg class="w-5 h-5" style="color: var(--p-action);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M6 17h.01M18 17h.01M5 17H3a1 1 0 01-1-1v-3a1 1 0 011-1h1l2-5a2 2 0 011.9-1.2h8.2A2 2 0 0118 7l2 5h1a1 1 0 011 1v3a1 1 0 01-1 1h-2M6 12h12"/>
-                        </svg>
-                        <div>
-                            <h2 class="text-base font-semibold" style="color: var(--p-ink);">Detail kendaraan</h2>
-                            <p class="text-xs" style="color: var(--p-muted);">Kendaraan yang digunakan saat berkendara</p>
-                        </div>
-                    </div>
-                    <button type="button" onclick="openEditProfile()" class="text-xs font-semibold hover:underline cursor-pointer" style="color: var(--p-action);">
-                        Ubah
-                    </button>
-                </div>
-
-                <div class="p-6">
-                    @if($user->vehicle_brand || $user->vehicle_model || $user->vehicle_plate)
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="rounded-[12px] border p-4" style="background-color: var(--p-bg); border-color: var(--p-line);">
-                                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Jenis Kendaraan</div>
-                                <div class="mt-1.5 text-sm font-semibold" style="color: var(--p-ink);">{{ $user->vehicle_type ?: '-' }}</div>
-                            </div>
-
-                            <div class="rounded-[12px] border p-4" style="background-color: var(--p-bg); border-color: var(--p-line);">
-                                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Merek</div>
-                                <div class="mt-1.5 text-sm font-semibold" style="color: var(--p-ink);">{{ $user->vehicle_brand ?: '-' }}</div>
-                            </div>
-
-                            <div class="rounded-[12px] border p-4" style="background-color: var(--p-bg); border-color: var(--p-line);">
-                                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Model</div>
-                                <div class="mt-1.5 text-sm font-semibold" style="color: var(--p-ink);">{{ $user->vehicle_model ?: '-' }}</div>
-                            </div>
-
-                            <div class="rounded-[12px] border p-4" style="background-color: var(--p-bg); border-color: var(--p-line);">
-                                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Nomor Polisi</div>
-                                <div class="mt-1.5 text-sm font-bold font-semibold uppercase" style="color: var(--p-ink);">{{ $user->vehicle_plate ?: '-' }}</div>
-                            </div>
-
-                            <div class="rounded-[12px] border p-4 sm:col-span-2" style="background-color: var(--p-bg); border-color: var(--p-line);">
-                                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Tahun Kendaraan</div>
-                                <div class="mt-1.5 text-sm font-semibold font-semibold tabular-nums" style="color: var(--p-ink);">{{ $user->vehicle_year ?: '-' }}</div>
-                            </div>
-                        </div>
-                    @else
-                        <div class="text-center py-8 space-y-3">
-                            <svg class="w-8 h-8 mx-auto" style="color: var(--p-muted);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M6 17h.01M18 17h.01M5 17H3a1 1 0 01-1-1v-3a1 1 0 011-1h1l2-5a2 2 0 011.9-1.2h8.2A2 2 0 0118 7l2 5h1a1 1 0 011 1v3a1 1 0 01-1 1h-2"/>
-                            </svg>
-                            <div>
-                                <p class="text-sm font-semibold" style="color: var(--p-ink);">Belum ada data kendaraan</p>
-                                <p class="text-xs mt-1" style="color: var(--p-muted);">Tambahkan informasi kendaraan Anda melalui tombol di bawah.</p>
-                            </div>
-                            <button type="button" onclick="openEditProfile()" class="ds-btn ds-btn-primary ds-btn-sm">
-                                Tambah Kendaraan
-                            </button>
-                        </div>
-                    @endif
-                </div>
-            </section>
         </div>
 
         <!-- Right Column (5 cols): Monitoring Summary & Session -->
@@ -261,66 +199,6 @@
                         </label>
                         <input id="pf_email" type="email" name="email" value="{{ old('email', $user->email) }}"
                                class="w-full h-11 px-3.5 rounded-[10px] border text-sm focus:outline-none"
-                               style="background-color: var(--p-bg); border-color: var(--p-line); color: var(--p-ink);">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Vehicle -->
-            <div class="pt-5 border-t" style="border-color: var(--p-line);">
-                <h3 class="text-xs font-mono uppercase tracking-wider mb-4" style="color: var(--p-muted);">
-                    Detail Kendaraan
-                </h3>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="pf_vehicle_type" class="block text-xs font-semibold mb-1.5" style="color: var(--p-ink);">
-                            Jenis Kendaraan
-                        </label>
-                        <select id="pf_vehicle_type" name="vehicle_type"
-                                class="w-full h-11 px-3.5 rounded-[10px] border text-sm focus:outline-none"
-                                style="background-color: var(--p-bg); border-color: var(--p-line); color: var(--p-ink);">
-                            <option value="">Pilih jenis</option>
-                            <option value="Mobil" {{ old('vehicle_type', $user->vehicle_type) == 'Mobil' ? 'selected' : '' }}>Mobil</option>
-                            <option value="Motor" {{ old('vehicle_type', $user->vehicle_type) == 'Motor' ? 'selected' : '' }}>Motor</option>
-                            <option value="Truk" {{ old('vehicle_type', $user->vehicle_type) == 'Truk' ? 'selected' : '' }}>Truk</option>
-                            <option value="Bus" {{ old('vehicle_type', $user->vehicle_type) == 'Bus' ? 'selected' : '' }}>Bus</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="pf_vehicle_brand" class="block text-xs font-semibold mb-1.5" style="color: var(--p-ink);">
-                            Merek
-                        </label>
-                        <input id="pf_vehicle_brand" type="text" name="vehicle_brand" value="{{ old('vehicle_brand', $user->vehicle_brand) }}" placeholder="Contoh: Toyota"
-                               class="w-full h-11 px-3.5 rounded-[10px] border text-sm focus:outline-none"
-                               style="background-color: var(--p-bg); border-color: var(--p-line); color: var(--p-ink);">
-                    </div>
-
-                    <div>
-                        <label for="pf_vehicle_model" class="block text-xs font-semibold mb-1.5" style="color: var(--p-ink);">
-                            Model
-                        </label>
-                        <input id="pf_vehicle_model" type="text" name="vehicle_model" value="{{ old('vehicle_model', $user->vehicle_model) }}" placeholder="Contoh: Avanza"
-                               class="w-full h-11 px-3.5 rounded-[10px] border text-sm focus:outline-none"
-                               style="background-color: var(--p-bg); border-color: var(--p-line); color: var(--p-ink);">
-                    </div>
-
-                    <div>
-                        <label for="pf_vehicle_plate" class="block text-xs font-semibold mb-1.5" style="color: var(--p-ink);">
-                            Nomor Polisi
-                        </label>
-                        <input id="pf_vehicle_plate" type="text" name="vehicle_plate" value="{{ old('vehicle_plate', $user->vehicle_plate) }}" placeholder="Contoh: BP 1234 XX"
-                               class="w-full h-11 px-3.5 rounded-[10px] border text-sm font-mono uppercase focus:outline-none"
-                               style="background-color: var(--p-bg); border-color: var(--p-line); color: var(--p-ink);">
-                    </div>
-
-                    <div>
-                        <label for="pf_vehicle_year" class="block text-xs font-semibold mb-1.5" style="color: var(--p-ink);">
-                            Tahun Kendaraan
-                        </label>
-                        <input id="pf_vehicle_year" type="number" name="vehicle_year" value="{{ old('vehicle_year', $user->vehicle_year) }}" min="1900" max="{{ date('Y') }}" placeholder="{{ date('Y') }}"
-                               class="w-full h-11 px-3.5 rounded-[10px] border text-sm font-mono focus:outline-none"
                                style="background-color: var(--p-bg); border-color: var(--p-line); color: var(--p-ink);">
                     </div>
                 </div>
