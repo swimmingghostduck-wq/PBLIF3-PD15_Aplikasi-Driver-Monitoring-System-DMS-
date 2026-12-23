@@ -6,12 +6,11 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-5 border-b gap-4" style="border-color: var(--p-line);">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--p-muted);">Akun &amp; Kendaraan</p>
-            <h1 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em]" style="color: var(--p-ink);">
+            <h1 class="text-2xl sm:text-3xl font-bold font-heading tracking-tight" style="color: var(--p-ink);">
                 Profil saya
             </h1>
             <p class="text-sm mt-1" style="color: var(--p-muted);">
-                Kelola informasi akun pengemudi dan detail kendaraan Anda.
+                Kelola informasi akun pengemudi Anda.
             </p>
         </div>
 
@@ -45,10 +44,10 @@
                         {{ strtoupper(substr($user->full_name, 0, 1)) }}
                     </div>
                     <div class="min-w-0">
-                        <h2 class="text-lg font-semibold truncate" style="color: var(--p-ink);">
+                        <h2 class="text-lg font-heading font-semibold truncate" style="color: var(--p-ink);">
                             {{ $user->full_name }}
                         </h2>
-                        <div class="flex items-center gap-2 mt-0.5 text-xs font-semibold" style="color: var(--p-muted);">
+                        <div class="flex items-center gap-2 mt-0.5 text-xs font-medium" style="color: var(--p-muted);">
                             <span>Pengemudi</span>
                             <span>&middot;</span>
                             <span>{{ $user->username }}</span>
@@ -89,7 +88,7 @@
         <div class="lg:col-span-5 space-y-6">
             <section class="ds-card p-6">
                 <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--p-line);">
-                    <h2 class="text-base font-semibold" style="color: var(--p-ink);">Ringkasan pemantauan</h2>
+                    <h2 class="text-base font-heading font-semibold" style="color: var(--p-ink);">Ringkasan pemantauan</h2>
                     <a href="{{ route('driver.dashboard') }}" class="text-xs font-semibold hover:underline" style="color: var(--p-action);">
                         Lihat Riwayat &rarr;
                     </a>
@@ -98,22 +97,22 @@
                 <div class="mt-5 grid grid-cols-2 gap-3.5">
                     <div class="rounded-[12px] border p-4" style="background-color: var(--p-bg); border-color: var(--p-line);">
                         <div class="text-xs font-semibold" style="color: var(--p-muted);">Total Sesi</div>
-                        <div class="text-2xl font-semibold font-semibold tabular-nums mt-1.5" style="color: var(--p-ink);">{{ $total_sesi ?? 0 }}</div>
+                        <div class="text-2xl font-heading font-bold tabular-nums mt-1.5" style="color: var(--p-ink);">{{ $total_sesi ?? 0 }}</div>
                     </div>
 
                     <div class="rounded-[12px] border p-4" style="background-color: var(--p-bg); border-color: var(--p-line);">
                         <div class="text-xs font-semibold" style="color: var(--p-muted);">Mengantuk</div>
-                        <div class="text-2xl font-semibold font-semibold tabular-nums mt-1.5 text-red-600">{{ $total_kantuk ?? 0 }}</div>
+                        <div class="text-2xl font-heading font-bold tabular-nums mt-1.5 text-red-600">{{ $total_kantuk ?? 0 }}</div>
                     </div>
 
                     <div class="rounded-[12px] border p-4" style="background-color: var(--p-bg); border-color: var(--p-line);">
                         <div class="text-xs font-semibold" style="color: var(--p-muted);">Tidak Fokus</div>
-                        <div class="text-2xl font-semibold font-semibold tabular-nums mt-1.5 text-amber-600">{{ $total_distraksi ?? 0 }}</div>
+                        <div class="text-2xl font-heading font-bold tabular-nums mt-1.5 text-amber-600">{{ $total_distraksi ?? 0 }}</div>
                     </div>
 
                     <div class="rounded-[12px] border p-4" style="background-color: var(--p-bg); border-color: var(--p-line);">
                         <div class="text-xs font-semibold" style="color: var(--p-muted);">Menguap</div>
-                        <div class="text-2xl font-semibold font-semibold tabular-nums mt-1.5" style="color: var(--p-action);">{{ $total_menguap ?? 0 }}</div>
+                        <div class="text-2xl font-heading font-bold tabular-nums mt-1.5" style="color: var(--p-action);">{{ $total_menguap ?? 0 }}</div>
                     </div>
                 </div>
             </section>
@@ -189,7 +188,7 @@
                             NIM / NIK
                         </label>
                         <input id="pf_nim_nik" type="text" name="nim_nik" value="{{ old('nim_nik', $user->nim_nik) }}"
-                               class="w-full h-11 px-3.5 rounded-[10px] border text-sm font-mono focus:outline-none"
+                               class="w-full h-11 px-3.5 rounded-[10px] border text-sm tabular-nums focus:outline-none"
                                style="background-color: var(--p-bg); border-color: var(--p-line); color: var(--p-ink);">
                     </div>
 

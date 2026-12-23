@@ -166,7 +166,7 @@ class DmsWebTest extends TestCase
 
         $response = $this->actingAs($driver)->get('/driver/monitor');
         $response->assertStatus(200);
-        $response->assertSee('Pemantauan Kamera Real-Time');
+        $response->assertSee('Monitoring Pengemudi Real-Time');
     }
 
     /**
