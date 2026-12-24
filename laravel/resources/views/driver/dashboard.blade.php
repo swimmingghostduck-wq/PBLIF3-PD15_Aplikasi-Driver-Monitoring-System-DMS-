@@ -6,19 +6,18 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-5 border-b gap-4" style="border-color: var(--p-line);">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--p-muted);">Telemetri Keselamatan Kabin</p>
             <h1 class="text-2xl sm:text-3xl font-bold font-heading tracking-tight" style="color: var(--p-ink);">
-                Riwayat peringatan saya
+                Riwayat peringatan
             </h1>
             <p class="text-sm mt-1" style="color: var(--p-muted);">
-                Rekaman insiden untuk pengemudi <strong style="color: var(--p-ink);">{{ Auth::user()->full_name }}</strong>
+                Catatan insiden keselamatan untuk <strong style="color: var(--p-ink);">{{ Auth::user()->full_name }}</strong>
             </p>
         </div>
         <a href="{{ route('driver.monitor') }}" class="ds-btn ds-btn-primary self-start sm:self-auto">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
             </svg>
-            <span>Buka Kamera Monitoring</span>
+            <span>Buka Kamera</span>
         </a>
     </div>
 
@@ -27,40 +26,40 @@
         <!-- 1. Total Kantuk -->
         <div class="p-5 sm:p-6">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Total Kantuk (EAR)</span>
-                <span class="w-2.5 h-2.5 rounded-full bg-red-600" aria-hidden="true"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Mengantuk</span>
+                <span class="w-2 h-2 rounded-full bg-red-600" aria-hidden="true"></span>
             </div>
             <div class="mt-3 flex items-baseline gap-2">
                 <span class="text-3xl sm:text-4xl font-bold font-heading tabular-nums tracking-tight" style="color: var(--p-ink);">{{ $total_kantuk ?? 0 }}</span>
                 <span class="text-xs font-medium" style="color: var(--p-muted);">insiden</span>
             </div>
-            <p class="text-xs mt-2" style="color: var(--p-muted);">Mata terpejam &gt; 1.2 detik</p>
+            <p class="text-xs mt-1.5" style="color: var(--p-muted);">Mata terpejam terlalu lama</p>
         </div>
 
         <!-- 2. Total Distraksi -->
         <div class="p-5 sm:p-6">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Total Tidak Fokus</span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500" aria-hidden="true"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Tidak Fokus</span>
+                <span class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
             </div>
             <div class="mt-3 flex items-baseline gap-2">
                 <span class="text-3xl sm:text-4xl font-bold font-heading tabular-nums tracking-tight" style="color: var(--p-ink);">{{ $total_distraksi ?? 0 }}</span>
                 <span class="text-xs font-medium" style="color: var(--p-muted);">insiden</span>
             </div>
-            <p class="text-xs mt-2" style="color: var(--p-muted);">Menoleh / menunduk &gt; 2.5 detik</p>
+            <p class="text-xs mt-1.5" style="color: var(--p-muted);">Pandangan tidak ke depan</p>
         </div>
 
         <!-- 3. Total Menguap -->
         <div class="p-5 sm:p-6">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Total Menguap</span>
-                <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--p-action);" aria-hidden="true"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Menguap</span>
+                <span class="w-2 h-2 rounded-full" style="background-color: var(--p-action);" aria-hidden="true"></span>
             </div>
             <div class="mt-3 flex items-baseline gap-2">
                 <span class="text-3xl sm:text-4xl font-bold font-heading tabular-nums tracking-tight" style="color: var(--p-ink);">{{ $total_menguap ?? 0 }}</span>
                 <span class="text-xs font-medium" style="color: var(--p-muted);">insiden</span>
             </div>
-            <p class="text-xs mt-2" style="color: var(--p-muted);">Bukaan mulut terindikasi lelah</p>
+            <p class="text-xs mt-1.5" style="color: var(--p-muted);">Indikasi kelelahan</p>
         </div>
     </section>
 
@@ -98,17 +97,17 @@
                             @if($item->alert_type == 'kantuk')
                                 <span class="inline-flex items-center gap-2 font-medium text-sm" style="color: var(--p-ink);">
                                     <span class="w-2 h-2 rounded-full bg-red-600 shrink-0"></span>
-                                    <span>Mengantuk (EAR)</span>
+                                    <span>Mengantuk</span>
                                 </span>
                             @elseif($item->alert_type == 'tidak_fokus')
                                 <span class="inline-flex items-center gap-2 font-medium text-sm" style="color: var(--p-ink);">
                                     <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
-                                    <span>Tidak Fokus (Pose)</span>
+                                    <span>Tidak Fokus</span>
                                 </span>
                             @elseif($item->alert_type == 'menguap')
                                 <span class="inline-flex items-center gap-2 font-medium text-sm" style="color: var(--p-ink);">
                                     <span class="w-2 h-2 rounded-full shrink-0" style="background-color: var(--p-action);"></span>
-                                    <span>Menguap (MAR)</span>
+                                    <span>Menguap</span>
                                 </span>
                             @else
                                 <span class="text-sm font-medium" style="color: var(--p-ink);">{{ $item->alert_type }}</span>

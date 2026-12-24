@@ -4,125 +4,48 @@
 @section('content')
 <div class="space-y-6">
     <!-- Hero / Layar Persiapan Kamera -->
-    <section id="welcomeSection" class="ds-card overflow-hidden p-6 sm:p-8 lg:p-10 ds-enter">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div class="lg:col-span-7 space-y-5">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium border"
-                     style="background-color: var(--p-bg); border-color: var(--p-line); color: var(--p-muted);">
-                    <span class="w-2 h-2 rounded-full" style="background-color: var(--p-action);"></span>
-                    <span>Pemantauan Kabin AI &middot; WebRTC</span>
-                </div>
+    <section id="welcomeSection" class="ds-card overflow-hidden p-6 sm:p-10 lg:p-12 ds-enter">
+        <div class="max-w-2xl space-y-5">
+            <h1 class="text-2xl sm:text-4xl font-heading font-bold tracking-tight leading-tight" style="color: var(--p-ink);">
+                Pemantauan kewaspadaan pengemudi
+            </h1>
 
-                <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-heading font-semibold tracking-[-0.03em] leading-[1.14]" style="color: var(--p-ink);">
-                    Pemantauan kewaspadaan pengemudi secara real-time.
-                </h1>
+            <p class="text-[15px] sm:text-base leading-relaxed" style="color: var(--p-muted);">
+                Aktifkan kamera untuk mendeteksi tanda mengantuk dan distraksi secara langsung saat berkendara.
+            </p>
 
-                <p class="text-[15px] sm:text-base leading-relaxed max-w-xl" style="color: var(--p-muted);">
-                    DriveSafe membaca rasio kedipan mata (EAR &lt; 0.220), bukaan mulut, arah pandangan kepala, serta jarak objek jalan langsung dari kamera browser Anda.
-                </p>
-
-                <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
-                    <button type="button" onclick="startFromWelcome()" class="ds-btn ds-btn-primary">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                        </svg>
-                        <span>Aktifkan Kamera</span>
-                    </button>
-                    <button type="button" onclick="openTutorial()" class="ds-btn ds-btn-secondary">
-                        <span>Lihat Tutorial</span>
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t" style="border-color: var(--p-line);">
-                    <div>
-                        <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--p-muted);">Deteksi Kantuk</div>
-                        <div class="text-[13px] font-semibold mt-0.5 tabular-nums" style="color: var(--p-ink);">EAR &lt; 0.220</div>
-                    </div>
-                    <div>
-                        <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--p-muted);">Indikator Menguap</div>
-                        <div class="text-[13px] font-semibold mt-0.5 tabular-nums" style="color: var(--p-ink);">MAR &gt; 0.650</div>
-                    </div>
-                    <div>
-                        <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--p-muted);">Kamera Jalan</div>
-                        <div class="text-[13px] font-semibold mt-0.5" style="color: var(--p-ink);">Deteksi Jarak Objek</div>
-                    </div>
-                </div>
-
-                <p class="text-[13px]" style="color: var(--p-muted);">
-                    Browser akan meminta izin akses kamera untuk <strong style="color: var(--p-ink);">{{ Auth::user()->full_name }}</strong>. Pilih &ldquo;Izinkan&rdquo; saat dialog muncul.
-                </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" onclick="startFromWelcome()" class="ds-btn ds-btn-primary">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Aktifkan Kamera</span>
+                </button>
+                <button type="button" onclick="openTutorial()" class="ds-btn ds-btn-secondary">
+                    <span>Lihat Panduan</span>
+                </button>
             </div>
 
-            <!-- Live Product UI Preview Frame -->
-            <div class="lg:col-span-5 ds-enter ds-enter-d1">
-                <div class="rounded-[14px] border overflow-hidden" style="background-color: var(--p-bg); border-color: var(--p-line);">
-                    <div class="px-4 py-2.5 border-b flex items-center justify-between text-xs font-mono"
-                         style="background-color: var(--p-card); border-color: var(--p-line); color: var(--p-muted);">
-                        <span class="flex items-center gap-2 font-semibold" style="color: var(--p-ink);">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            Telemetri Kabin
-                        </span>
-                        <span>640&times;480 &middot; MediaPipe</span>
-                    </div>
-                    <div class="p-4 space-y-3">
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="p-2.5 rounded-[10px] border flex items-center justify-between" style="background-color: var(--p-card); border-color: var(--p-line);">
-                                <span class="text-[11px] font-mono font-semibold" style="color: var(--p-ink);">CAM 1 Pengemudi</span>
-                                <span class="w-2 h-2 rounded-full" style="background-color: var(--p-action);"></span>
-                            </div>
-                            <div class="p-2.5 rounded-[10px] border flex items-center justify-between" style="background-color: var(--p-card); border-color: var(--p-line);">
-                                <span class="text-[11px] font-mono font-semibold" style="color: var(--p-muted);">CAM 2 Objek</span>
-                                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-                            </div>
-                        </div>
-
-                        <div class="p-3.5 rounded-[10px] border flex items-center justify-between"
-                             style="background-color: var(--p-card); border-color: var(--p-line);">
-                            <div>
-                                <div class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--p-muted);">Status Kewaspadaan</div>
-                                <div class="text-lg font-heading font-semibold mt-0.5 text-emerald-600">TERJAGA</div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                Fokus Depan
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-2.5">
-                            <div class="p-3 rounded-[10px] border" style="background-color: var(--p-card); border-color: var(--p-line);">
-                                <div class="text-[11px] font-mono" style="color: var(--p-muted);">EAR</div>
-                                <div class="text-base font-mono font-semibold tabular-nums mt-1" style="color: var(--p-ink);">0.312</div>
-                            </div>
-                            <div class="p-3 rounded-[10px] border" style="background-color: var(--p-card); border-color: var(--p-line);">
-                                <div class="text-[11px] font-mono" style="color: var(--p-muted);">MAR</div>
-                                <div class="text-base font-mono font-semibold tabular-nums mt-1" style="color: var(--p-ink);">0.140</div>
-                            </div>
-                            <div class="p-3 rounded-[10px] border" style="background-color: var(--p-card); border-color: var(--p-line);">
-                                <div class="text-[11px] font-mono" style="color: var(--p-muted);">Yaw</div>
-                                <div class="text-base font-mono font-semibold tabular-nums mt-1" style="color: var(--p-ink);">0.0&deg;</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <p class="text-xs pt-1" style="color: var(--p-muted);">
+                Browser akan meminta izin kamera untuk <strong style="color: var(--p-ink);">{{ Auth::user()->full_name }}</strong>.
+            </p>
         </div>
     </section>
 
     <!-- ====== BAGIAN KAMERA (tersembunyi sampai tombol Aktifkan Kamera diklik) ====== -->
     <div id="cameraSection" class="hidden space-y-4">
     <!-- Header Ringkasan Status & Kontrol Kamera -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-3.5 border-b gap-3" style="border-color: var(--p-line);">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3.5 border-b gap-3" style="border-color: var(--p-line);">
         <div class="min-w-0">
-            <h1 class="text-xl sm:text-2xl font-heading font-semibold tracking-[-0.025em] flex items-center gap-2.5" style="color: var(--p-ink);">
-                <span>Pemantauan Kamera Real-Time</span>
+            <h1 class="text-xl sm:text-2xl font-heading font-bold tracking-tight flex items-center gap-2.5" style="color: var(--p-ink);">
+                <span>Pemantauan Kamera</span>
                 <span id="liveBadge" class="flex h-2.5 w-2.5 relative shrink-0">
                     <span id="livePing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 hidden"></span>
                     <span id="liveDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-slate-400"></span>
                 </span>
             </h1>
-            <p class="text-[13px] mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5" style="color: var(--p-muted);">
-                <span>Pengemudi: <strong class="font-semibold" style="color: var(--p-ink);">{{ Auth::user()->full_name }}</strong></span>
-                <span aria-hidden="true">&middot;</span>
-                <span>Mode: <span class="font-mono font-medium" style="color: var(--p-action);" id="modeText">Kamera Browser (WebRTC)</span></span>
+            <p class="text-[13px] mt-0.5" style="color: var(--p-muted);">
+                Pengemudi: <strong class="font-semibold" style="color: var(--p-ink);">{{ Auth::user()->full_name }}</strong>
             </p>
         </div>
 
@@ -132,51 +55,32 @@
                 <svg id="audioIcon" class="w-4 h-4" style="color: var(--p-action);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
                 </svg>
-                <span id="audioText">Audio Alarm: AKTIF</span>
-            </button>
-            <!-- Tombol Tes Suara Alarm -->
-            <button id="testAlarmBtn" type="button" onclick="testAlarm()" title="Uji coba suara alarm buzzer"
-                    class="ds-btn ds-btn-sm bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200">
-                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
-                </svg>
-                <span>Tes Alarm</span>
+                <span id="audioText">Audio: AKTIF</span>
             </button>
             <button type="button" onclick="openSettings()" title="Pengaturan suara, peringatan, kamera &amp; tampilan" class="ds-btn ds-btn-secondary ds-btn-sm">
                 <svg class="w-4 h-4" style="color: var(--p-muted);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                 <span>Pengaturan</span>
             </button>
-            <a href="{{ route('driver.dashboard') }}" class="ds-btn ds-btn-secondary ds-btn-sm">
-                <svg class="w-4 h-4" style="color: var(--p-action);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>Riwayat</span>
-            </a>
+            <button type="button" id="fsBtn" onclick="toggleClusterFullscreen()" aria-pressed="false" class="ds-btn ds-btn-primary ds-btn-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"></path></svg>
+                <span id="fsText">Layar Penuh</span>
+            </button>
         </div>
     </div>
 
-    <!-- Panel Izin & Pemilihan Perangkat Webcam -->
-    <div class="ds-card p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
-        <div class="flex items-center gap-3">
-            <div id="camStatusIcon" class="w-10 h-10 rounded-[10px] bg-slate-100 text-slate-700 flex items-center justify-center border border-slate-200 shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                </svg>
-            </div>
-            <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-[11px] font-mono font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Status Kamera</span>
-                    <span id="camStatusBadge" class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                        Menunggu Izin Akses...
-                    </span>
-                </div>
-                <div class="text-xs mt-1" style="color: var(--p-muted);" id="camDetailText">
-                    Klik tombol untuk meminta izin akses webcam perangkat Anda.
-                </div>
-            </div>
+    <!-- Panel Kontrol Kamera Ringkas -->
+    <div class="ds-card px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <div class="hidden"><div id="camStatusIcon"></div></div>
+            <span id="camStatusBadge" class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
+                Menunggu Izin...
+            </span>
+            <span class="text-xs truncate" style="color: var(--p-muted);" id="camDetailText">
+                Pilih kamera lalu nyalakan untuk memulai.
+            </span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
             <label for="cameraSelect" class="sr-only">Pilih perangkat kamera</label>
             <select id="cameraSelect" onchange="switchCamera()"
                     class="h-10 bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium rounded-[10px] px-3 focus:outline-none transition">
@@ -186,14 +90,6 @@
             <button id="toggleCamBtn" type="button" onclick="toggleCamera()" class="ds-btn ds-btn-primary ds-btn-sm">
                 <span id="toggleCamIcon" class="w-2 h-2 rounded-full bg-white/80"></span>
                 <span id="toggleCamText">Nyalakan Kamera</span>
-            </button>
-
-            <button id="requestPermBtn" type="button" onclick="requestAndStartCamera()" title="Minta ulang izin akses kamera browser"
-                    class="ds-btn ds-btn-secondary ds-btn-sm">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                </svg>
-                <span>Izin Kamera</span>
             </button>
         </div>
     </div>
@@ -418,31 +314,17 @@
 
         <!-- Toolbar klaster -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
-            <h2 class="text-xs font-mono font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Klaster Kamera</h2>
+            <h2 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--p-muted);">Tampilan Kamera</h2>
             <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="openSettings()" title="Pengaturan" aria-label="Pengaturan"
-                        class="h-9 w-9 flex items-center justify-center rounded-[10px] border transition cursor-pointer bg-white hover:bg-slate-50"
-                        style="border-color: var(--p-line); color: var(--p-ink);">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                </button>
                 <button type="button" id="addCamBtn" onclick="addCamera()"
                         class="h-9 px-3 rounded-[10px] text-xs font-semibold border transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                         style="background-color: var(--p-action-soft); border-color: rgba(var(--p-action-rgb), 0.25); color: var(--p-action);">
-                    + Tambah Kamera <span id="addCamCount" class="font-mono font-medium"></span>
+                    + Tambah Kamera <span id="addCamCount" class="tabular-nums font-medium"></span>
                 </button>
                 <button type="button" id="swapBtn" onclick="swapCameras()"
                         class="h-9 px-3 bg-white hover:bg-slate-50 text-xs font-semibold rounded-[10px] border transition cursor-pointer"
                         style="border-color: var(--p-line); color: var(--p-ink);">
-                    &#8646; Tukar Kamera Utama
-                </button>
-                <button type="button" id="fsBtn" onclick="toggleClusterFullscreen()" aria-pressed="false"
-                        class="h-9 px-3.5 text-xs font-semibold rounded-[10px] transition cursor-pointer flex items-center gap-1.5"
-                        style="background-color: var(--p-action); color: var(--p-action-ink);">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"></path></svg>
-                    <span id="fsText">Layar Penuh</span>
+                    &#8646; Tukar Utama
                 </button>
             </div>
         </div>
@@ -452,12 +334,12 @@
             <!-- ===== CAM 1: Kamera Pengemudi (utama di awal) ===== -->
             <section id="tileDriver" class="cam-tile is-main" data-slot="main" data-title="Kamera Pengemudi" aria-label="Kamera Pengemudi">
                 <div class="tile-head bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-2">
                         <span id="streamIndicator" class="w-2 h-2 rounded-full bg-slate-400"></span> Kamera Pengemudi
                     </span>
                     <span class="flex items-center gap-2">
-                        <span id="modelBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono font-medium">Model: Memuat...</span>
-                        <button type="button" onclick="makeMain(this.closest('.cam-tile'))" class="make-main-btn text-[11px] font-semibold text-blue-700 hover:underline cursor-pointer">Jadikan utama</button>
+                        <span id="modelBadge" class="hidden"></span>
+                        <button type="button" onclick="makeMain(this.closest('.cam-tile'))" class="make-main-btn text-[11px] font-semibold hover:underline cursor-pointer" style="color: var(--p-action);">Jadikan utama</button>
                     </span>
                 </div>
 
@@ -481,11 +363,11 @@
                         </div>
                         <div class="flex flex-wrap items-center justify-center gap-3">
                             <button onclick="requestAndStartCamera()"
-                                    class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer">
-                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                                    class="ds-btn ds-btn-primary ds-btn-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                                 </svg>
-                                <span>Nyalakan Kamera &amp; Izinkan Akses</span>
+                                <span>Nyalakan Kamera</span>
                             </button>
                         </div>
                     </div>
@@ -522,24 +404,24 @@
                 </div>
 
                 <div class="tile-foot bg-slate-50 px-4 py-2 border-t border-slate-200 text-xs text-slate-500">
-                    <span id="fpsCounter" class="font-mono">FPS: 0 &middot; Resolusi: 640x480</span>
+                    <span id="fpsCounter" class="tabular-nums">FPS: 0 &middot; 640x480</span>
                 </div>
             </section>
 
             <!-- ===== CAM 2: Kamera Objek (jalan) ===== -->
-            <section id="tileObject" class="cam-tile is-thumb" data-slot="s2" data-title="Kamera Objek (Jalan)" aria-label="Kamera Objek">
+            <section id="tileObject" class="cam-tile is-thumb" data-slot="s2" data-title="Kamera Objek" aria-label="Kamera Objek">
                 <div class="tile-head bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Kamera Objek (Jalan)</span>
-                    <button type="button" onclick="makeMain(this.closest('.cam-tile'))" class="make-main-btn text-[11px] font-semibold text-blue-700 hover:underline cursor-pointer">Jadikan utama</button>
+                    <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Kamera Objek</span>
+                    <button type="button" onclick="makeMain(this.closest('.cam-tile'))" class="make-main-btn text-[11px] font-semibold hover:underline cursor-pointer" style="color: var(--p-action);">Jadikan utama</button>
                 </div>
                 <div class="tile-controls px-3 py-2 border-b border-slate-200 flex flex-wrap items-center gap-2">
                     <label for="objCamSelect" class="sr-only">Pilih kamera objek</label>
-                    <select id="objCamSelect" class="min-w-0 flex-1 bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-1.5 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-100 transition">
+                    <select id="objCamSelect" class="min-w-0 flex-1 bg-slate-50 border border-slate-200 text-slate-800 text-xs rounded-[10px] px-2.5 py-1.5 focus:outline-none transition">
                         <option value="">Mencari kamera...</option>
                     </select>
                     <button id="objToggleBtn" type="button" onclick="toggleObjectCamera()"
-                            class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-2 cursor-pointer">
-                        <span id="objToggleText">Nyalakan Kamera Objek</span>
+                            class="ds-btn ds-btn-primary ds-btn-sm !min-h-[34px] !px-3 !text-xs">
+                        <span id="objToggleText">Nyalakan</span>
                     </button>
                 </div>
                 <div id="objAlert" class="hidden flex-none px-3 py-2 bg-red-600 text-white text-xs font-bold flex items-center gap-2">
@@ -551,103 +433,97 @@
                 <div class="tile-view">
                     <video id="objVideo" autoplay playsinline muted class="hidden"></video>
                     <canvas id="objCanvas" width="640" height="480" class="cam-canvas hidden"></canvas>
-                    <div id="objStandby" class="p-6 text-center space-y-3">
-                        <div class="w-12 h-12 mx-auto rounded-full bg-slate-800 text-white flex items-center justify-center border border-slate-700">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+                    <div id="objStandby" class="p-6 text-center space-y-2">
+                        <div class="w-11 h-11 mx-auto rounded-full bg-slate-800 text-white flex items-center justify-center border border-slate-700">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M6 17h.01M18 17h.01M5 17H3a1 1 0 01-1-1v-3a1 1 0 011-1h1l2-5a2 2 0 011.9-1.2h8.2A2 2 0 0118 7l2 5h1a1 1 0 011 1v3a1 1 0 01-1 1h-2M6 12h12"></path>
                             </svg>
                         </div>
-                        <h3 class="text-sm font-bold text-white font-heading">Kamera Objek Nonaktif</h3>
-                        <p class="text-xs text-slate-400 max-w-md mx-auto">Arahkan kamera ke jalan di depan, lalu klik <strong>Nyalakan Kamera Objek</strong>. Disarankan memakai kamera kedua (USB / kamera ponsel).</p>
+                        <h3 class="text-sm font-semibold text-white font-heading">Kamera Objek Nonaktif</h3>
+                        <p class="text-xs text-slate-400 max-w-xs mx-auto">Arahkan kamera ke jalan, lalu klik Nyalakan.</p>
                     </div>
                 </div>
-                <div class="tile-foot bg-slate-50 px-3 py-2 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                    <span id="objStatus">Kamera objek belum aktif</span>
-                    <span class="flex items-center gap-2.5">
-                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Jauh</span>
-                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Sedang</span>
-                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>Dekat</span>
-                    </span>
-                    <span id="objSummary" class="font-mono text-slate-600">-</span>
+                <div class="tile-foot bg-slate-50 px-3 py-2 border-t border-slate-200 text-xs text-slate-500 flex items-center justify-between gap-2">
+                    <span id="objStatus">Nonaktif</span>
+                    <span id="objSummary" class="tabular-nums text-slate-600">-</span>
                 </div>
             </section>
 
-            <!-- ===== CAM 3 (slot ketiga): Panel Status & Metrik Deteksi ===== -->
-            <section id="tileDetail" class="cam-tile is-thumb" data-slot="s3" data-title="Status &amp; Metrik Deteksi" aria-label="Detail deteksi">
+            <!-- ===== CAM 3 (slot ketiga): Panel Status Deteksi ===== -->
+            <section id="tileDetail" class="cam-tile is-thumb" data-slot="s3" data-title="Status Deteksi" aria-label="Status Deteksi">
                 <div class="tile-head bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Status &amp; Metrik Deteksi</span>
-                    <button type="button" onclick="makeMain(this.closest('.cam-tile'))" class="make-main-btn text-[11px] font-semibold text-blue-700 hover:underline cursor-pointer">Jadikan utama</button>
+                    <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Status Deteksi</span>
+                    <button type="button" onclick="makeMain(this.closest('.cam-tile'))" class="make-main-btn text-[11px] font-semibold hover:underline cursor-pointer" style="color: var(--p-action);">Jadikan utama</button>
                 </div>
-                <div class="detail-body space-y-4">
+                <div class="detail-body space-y-3">
                     <!-- Kartu Status Utama -->
                     <div class="bg-white p-4 rounded-[12px] border border-slate-200">
-                        <h3 class="text-[11px] font-mono font-semibold text-slate-500 uppercase tracking-wider mb-3">Status Kewaspadaan Saat Ini</h3>
                         <div class="flex items-center justify-between gap-3">
                             <div>
                                 <div id="statusText" class="text-2xl font-bold text-slate-800 font-heading tracking-tight">STANDBY</div>
                                 <p id="statusSub" class="text-xs text-slate-500 mt-0.5">Menunggu kamera aktif</p>
                             </div>
-                            <div id="statusIcon" class="w-12 h-12 rounded-[10px] bg-slate-700 text-white flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+                            <div id="statusIcon" class="w-11 h-11 rounded-[10px] bg-slate-700 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                                 </svg>
                             </div>
                         </div>
-                        <div class="mt-4 pt-3.5 border-t border-slate-100">
-                            <div class="flex justify-between text-xs mb-1.5">
-                                <span class="text-slate-600 font-medium">Skor Tingkat Kantuk</span>
-                                <span id="drowsyScoreText" class="font-mono font-semibold tabular-nums text-slate-800">0%</span>
+                        <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-600 font-medium">Tingkat Kantuk</span>
+                                    <span id="drowsyScoreText" class="font-semibold tabular-nums text-slate-800">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                    <div id="drowsyScoreBar" class="h-1.5 rounded-full transition-all duration-300" style="width: 0%; background-color: var(--p-action);"></div>
+                                </div>
                             </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                                <div id="drowsyScoreBar" class="h-2 rounded-full transition-all duration-300" style="width: 0%; background-color: var(--p-action);"></div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-600 font-medium">Tingkat Distraksi</span>
+                                    <span id="distractScoreText" class="font-semibold tabular-nums text-slate-800">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                    <div id="distractScoreBar" class="bg-amber-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="mt-3">
-                            <div class="flex justify-between text-xs mb-1.5">
-                                <span class="text-slate-600 font-medium">Indikator Menoleh (Distraksi)</span>
-                                <span id="distractScoreText" class="font-mono font-semibold tabular-nums text-slate-800">0%</span>
-                            </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                                <div id="distractScoreBar" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Kartu Metrik Geometris Wajah -->
-                    <div class="bg-white p-4 rounded-[12px] border border-slate-200 space-y-3.5">
-                        <h3 class="text-xs font-mono font-semibold text-slate-500 uppercase tracking-wider">Metrik Landmark MediaPipe</h3>
-                        <div>
-                            <div class="flex justify-between items-center text-xs mb-1">
-                                <span class="text-slate-700 font-medium">Eye Aspect Ratio (EAR)</span>
-                                <span id="earVal" class="font-mono font-semibold tabular-nums" style="color: var(--p-action);">0.000</span>
-                            </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                                <div id="earBar" class="h-2 rounded-full transition-all duration-150" style="width: 0%; background-color: var(--p-action);"></div>
-                            </div>
-                            <span class="text-[11px] font-mono text-slate-400">Ambang tertutup: &lt; 0.220</span>
-                        </div>
-                        <div>
-                            <div class="flex justify-between items-center text-xs mb-1">
-                                <span class="text-slate-700 font-medium">Mouth Aspect Ratio (MAR)</span>
-                                <span id="marVal" class="font-mono font-semibold text-amber-600 tabular-nums">0.000</span>
-                            </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                                <div id="marBar" class="bg-amber-500 h-2 rounded-full transition-all duration-150" style="width: 0%"></div>
-                            </div>
-                            <span class="text-[11px] font-mono text-slate-400">Ambang menguap: &gt; 0.650</span>
-                        </div>
-                        <div class="pt-2 border-t border-slate-100">
-                            <div class="flex justify-between items-center text-xs mb-1">
-                                <span class="text-slate-700 font-medium">Arah Pandangan (Pose)</span>
-                                <span id="yawVal" class="font-mono font-semibold tabular-nums" style="color: var(--p-action);">0.0&deg; (Tengah)</span>
-                            </div>
-                            <div class="flex justify-between items-center text-[11px] text-slate-500 mb-1">
-                                <span>Sudut Vertikal (Pitch):</span>
-                                <span id="pitchVal" class="font-mono text-slate-700 font-medium tabular-nums">0.0&deg;</span>
+                            <div class="flex justify-between items-center text-xs pt-1">
+                                <span class="text-slate-600 font-medium">Arah Pandangan</span>
+                                <span id="yawVal" class="font-semibold tabular-nums" style="color: var(--p-action);">0.0&deg; (Tengah)</span>
                             </div>
                             <p id="poseNotice" class="text-[11px] text-slate-500">Menghadap lurus ke depan</p>
                         </div>
                     </div>
+
+                    <!-- Detail Sensor (terlipat agar tampilan tetap bersih) -->
+                    <details class="bg-white rounded-[12px] border border-slate-200 px-4 py-2.5">
+                        <summary class="text-xs font-semibold text-slate-500 cursor-pointer select-none">Detail sensor</summary>
+                        <div class="mt-3 space-y-2.5 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-600">EAR (Mata)</span>
+                                    <span id="earVal" class="font-semibold tabular-nums" style="color: var(--p-action);">0.000</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                    <div id="earBar" class="h-1.5 rounded-full transition-all duration-150" style="width: 0%; background-color: var(--p-action);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-600">MAR (Mulut)</span>
+                                    <span id="marVal" class="font-semibold text-amber-600 tabular-nums">0.000</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                    <div id="marBar" class="bg-amber-500 h-1.5 rounded-full transition-all duration-150" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-slate-500">
+                                <span>Pitch</span>
+                                <span id="pitchVal" class="font-medium tabular-nums">0.0&deg;</span>
+                            </div>
+                        </div>
+                    </details>
                 </div>
             </section>
         </div><!-- /cluster-grid -->
@@ -767,16 +643,6 @@
                             <label><input type="radio" name="stMode" value="auto" data-k="theme.mode">Otomatis</label>
                         </div>
                         <p class="st-note">&ldquo;Otomatis&rdquo; mengikuti pengaturan perangkat Anda. Berlaku di semua halaman pengemudi.</p>
-
-                        <p id="stThemeNote" class="st-note" style="display:none;color:#B45309">Mode cadangan: tema hanya berlaku di halaman ini. Ganti juga <b>layouts/driver.blade.php</b> agar berlaku di semua halaman.</p>
-                        <div class="st-h">Warna aksen</div>
-                        <div class="st-swatches">
-                            <label class="st-sw" style="background:#1F2DE6" title="Cobalt"><input type="radio" name="stAccent" value="blue" data-k="theme.accent"></label>
-                            <label class="st-sw" style="background:#059669" title="Hijau"><input type="radio" name="stAccent" value="emerald" data-k="theme.accent"></label>
-                            <label class="st-sw" style="background:#0F766E" title="Teal"><input type="radio" name="stAccent" value="teal" data-k="theme.accent"></label>
-                            <label class="st-sw" style="background:#E11D48" title="Merah muda"><input type="radio" name="stAccent" value="rose" data-k="theme.accent"></label>
-                            <label class="st-sw" style="background:#EA580C" title="Oranye"><input type="radio" name="stAccent" value="orange" data-k="theme.accent"></label>
-                        </div>
                     </section>
                 </div>
 
@@ -799,65 +665,6 @@
     </div><!-- /cameraCluster -->
     </div><!-- /cameraSection -->
     <!-- ====== AKHIR BAGIAN KAMERA ====== -->
-
-    <!-- Panduan Penggunaan & Tentang Sistem (Equal Edges, 2-Column Grid) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <section class="lg:col-span-7 ds-card p-6 sm:p-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--p-line);">
-                <div>
-                    <h2 class="text-xl font-semibold tracking-tight" style="color: var(--p-ink);">Cara penggunaan</h2>
-                    <p class="text-sm mt-0.5" style="color: var(--p-muted);">Lima langkah menyiapkan pemantauan kabin.</p>
-                </div>
-                <button type="button" onclick="openTutorial()" class="ds-btn ds-btn-secondary ds-btn-sm self-start sm:self-auto">
-                    Buka panduan bergambar
-                </button>
-            </div>
-            <ol class="mt-5 divide-y text-sm" style="border-color: var(--p-line);">
-                <li class="py-3 flex items-start gap-3">
-                    <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0 mt-0.5">01</span>
-                    <span style="color: var(--p-ink);">Klik <strong>Aktifkan Kamera</strong>, lalu pilih <strong>Izinkan</strong> pada dialog izin browser.</span>
-                </li>
-                <li class="py-3 flex items-start gap-3">
-                    <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0 mt-0.5">02</span>
-                    <span style="color: var(--p-ink);">Posisikan wajah di tengah bingkai kamera dengan pencahayaan yang cukup.</span>
-                </li>
-                <li class="py-3 flex items-start gap-3">
-                    <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0 mt-0.5">03</span>
-                    <span style="color: var(--p-ink);">Arahkan pandangan ke depan seperti saat berkendara agar sistem membaca mata dan pose kepala.</span>
-                </li>
-                <li class="py-3 flex items-start gap-3">
-                    <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0 mt-0.5">04</span>
-                    <span style="color: var(--p-ink);">Saat terdeteksi mengantuk atau tidak fokus, alarm suara dan banner peringatan aktif otomatis.</span>
-                </li>
-                <li class="py-3 flex items-start gap-3">
-                    <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0 mt-0.5">05</span>
-                    <span style="color: var(--p-ink);">Seluruh catatan insiden tersimpan di menu <a href="{{ route('driver.dashboard') }}" class="underline font-medium" style="color: var(--p-action);">Riwayat</a>.</span>
-                </li>
-            </ol>
-        </section>
-
-        <section class="lg:col-span-5 ds-card p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-                <h2 class="text-xl font-semibold tracking-tight" style="color: var(--p-ink);">Tentang DriveSafe</h2>
-                <p class="mt-3 text-sm leading-relaxed" style="color: var(--p-muted);">
-                    DriveSafe adalah sistem pemantauan pengemudi berbasis AI dan Computer Vision untuk mendeteksi kelelahan serta distraksi secara real-time melalui kamera browser.
-                </p>
-                <p class="mt-3 text-sm leading-relaxed" style="color: var(--p-muted);">
-                    Dikembangkan sebagai proyek PBL IF3-PD15, Program Studi Teknik Informatika, Politeknik Negeri Batam.
-                </p>
-            </div>
-            <div class="mt-6 pt-5 border-t grid grid-cols-2 gap-4" style="border-color: var(--p-line);">
-                <div>
-                    <div class="text-xs font-mono" style="color: var(--p-muted);">Ambang Kantuk</div>
-                    <div class="text-sm font-mono font-semibold mt-0.5 tabular-nums" style="color: var(--p-ink);">EAR &lt; 0.220</div>
-                </div>
-                <div>
-                    <div class="text-xs font-mono" style="color: var(--p-muted);">Ambang Menguap</div>
-                    <div class="text-sm font-mono font-semibold mt-0.5 tabular-nums" style="color: var(--p-ink);">MAR &gt; 0.650</div>
-                </div>
-            </div>
-        </section>
-    </div>
 </div>
 
     <!-- Tutorial Modal: overlay layar penuh -->
@@ -1141,13 +948,13 @@
         isBeeping = false;
     }
 
-    const AUDIO_BTN_ON  = "px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-2xs flex items-center gap-2 transition cursor-pointer";
-    const AUDIO_BTN_OFF = "px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold rounded-xl border border-red-200 shadow-2xs flex items-center gap-2 transition cursor-pointer";
+    const AUDIO_BTN_ON  = "ds-btn ds-btn-secondary ds-btn-sm";
+    const AUDIO_BTN_OFF = "ds-btn ds-btn-danger-soft ds-btn-sm";
 
     function setAudioUi() {
         const text = document.getElementById('audioText');
         const btn = document.getElementById('toggleAudioBtn');
-        if (text) text.innerText = 'Audio Alarm: ' + (isAudioEnabled ? 'AKTIF' : 'SENYAP');
+        if (text) text.innerText = 'Audio: ' + (isAudioEnabled ? 'AKTIF' : 'SENYAP');
         if (btn) btn.className = isAudioEnabled ? AUDIO_BTN_ON : AUDIO_BTN_OFF;
     }
 

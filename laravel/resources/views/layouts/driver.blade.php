@@ -60,12 +60,10 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                        heading: ['Poppins', 'Inter', 'ui-sans-serif', 'sans-serif'],
-                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace']
+                        heading: ['Poppins', 'Inter', 'ui-sans-serif', 'sans-serif']
                     },
                     colors: {
                         primary: '#1f2de6',
-                        secondary: '#0f766e',
                         danger: '#dc2626',
                         warning: '#d97706',
                         success: '#059669'
@@ -362,7 +360,7 @@
                 <img src="{{ asset('logo.svg') }}" alt="DriveSafe" class="w-8 h-8 shrink-0">
                 <div class="leading-tight">
                     <span class="font-heading font-semibold text-[16px] tracking-tight block" style="color: var(--p-ink);">DriveSafe</span>
-                    <span class="text-[11px] font-mono hidden sm:block" style="color: var(--p-muted);">Driver Monitoring</span>
+                    <span class="text-[11px] hidden sm:block" style="color: var(--p-muted);">Driver Monitoring</span>
                 </div>
             </a>
 
@@ -421,7 +419,7 @@
         </div>
         <div class="px-5 py-4 border-b" style="border-color: var(--p-line);">
             <div class="text-sm font-semibold" style="color: var(--p-ink);">{{ Auth::user()->full_name }}</div>
-            <div class="text-xs font-mono mt-0.5 capitalize" style="color: var(--p-muted);">{{ Auth::user()->role }}</div>
+            <div class="text-xs mt-0.5 capitalize" style="color: var(--p-muted);">{{ Auth::user()->role }}</div>
         </div>
         <nav class="flex-1 px-3 py-3 space-y-1" aria-label="Menu mobile">
             @if(Auth::user()->isAdmin())
@@ -500,7 +498,7 @@
     <footer class="border-t py-5 mt-auto" style="background-color: var(--p-card); border-color: var(--p-line);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px]" style="color: var(--p-muted);">
             <span>&copy; 2026 Tim PBL IF3-PD15 &mdash; Politeknik Negeri Batam</span>
-            <span class="font-mono text-[12px]">DriveSafe Driver Monitoring System</span>
+            <span class="text-[12px]">DriveSafe Driver Monitoring System</span>
         </div>
     </footer>
 
