@@ -39,10 +39,10 @@ class Config:
     SQLALCHEMY_DATABASE_URI = MYSQL_URI
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
-    # Ambang Batas Logika Kantuk & Distraksi (Fallback / Heuristik)
-    EAR_THRESHOLD = 0.22         # Eye Aspect Ratio di bawah ini dihitung mata tertutup
-    MAR_THRESHOLD = 0.65         # Mouth Aspect Ratio di atas ini dihitung menguap
-    DROWSY_CONSEC_FRAMES = 7     # ~0.8-1.2 detik berturut-turut untuk alarm kantuk (dipercepat responsif)
-    DISTRACTION_CONSEC_FRAMES = 20 # ~2.4-2.8 detik menoleh/menunduk untuk alarm tidak fokus (toleransi lirik spion aman)
-    YAW_THRESHOLD = 25.0         # Derajat sudut menoleh ke samping (kiri / kanan)
-    PITCH_THRESHOLD = 22.0       # Derajat sudut menunduk (bawah)
+    # Ambang Batas Logika Kantuk & Distraksi (Dikalibrasi untuk Akurasi Real-Time)
+    EAR_THRESHOLD = 0.21          # Eye Aspect Ratio di bawah ini diindikasikan mata menyempit/tertutup
+    MAR_THRESHOLD = 0.56          # Mouth Aspect Ratio di atas ini diindikasikan menguap
+    DROWSY_CONSEC_FRAMES = 10     # ~0.9-1.2 detik berturut-turut untuk alarm kantuk (hindari false alarm kedip)
+    DISTRACTION_CONSEC_FRAMES = 18 # ~1.8-2.4 detik menoleh/menunduk untuk alarm tidak fokus (toleransi lirik spion aman)
+    YAW_THRESHOLD = 23.0          # Derajat sudut menoleh ke samping (kiri / kanan)
+    PITCH_THRESHOLD = 18.0        # Derajat sudut menunduk (positif ke bawah) / mendongak (negatif ke atas)

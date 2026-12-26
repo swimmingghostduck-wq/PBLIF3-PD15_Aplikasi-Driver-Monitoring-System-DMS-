@@ -146,9 +146,16 @@ class TestDMSSystem(unittest.TestCase):
             291: (380, 300)
         }
         pitch, yaw, roll = det.estimate_head_pose(landmarks_pixel, (480, 640))
-        # Sudut menatap lurus harus mendekati 0 derajat (< 5 deg), bukan ribuan derajat
+        # Sudut menatap lurus harus mendekati 0 derajat (< 5 deg), bebas flip roll +/-180 deg
         self.assertLess(abs(pitch), 5.0)
         self.assertLess(abs(yaw), 5.0)
+        self.assertLess(abs(roll), 5.0)
+
+        # Uji konvensi tanda: menunduk -> pitch positif (+), menoleh kanan -> yaw positif (+)
+        down_pts = {1: (320, 275), 199: (320, 365), 33: (240, 180), 263: (400, 180), 61: (265, 305), 291: (375, 305)}
+        p_down, _, r_down = det.estimate_head_pose(down_pts, (480, 640))
+        self.assertGreater(p_down, 10.0)
+        self.assertLess(abs(r_down), 5.0)
 
         # Uji tracker saat menoleh ke kanan (> 22 deg)
         tracker = DrowsinessTracker(distraction_consec_frames=2)
@@ -307,6 +314,77 @@ class TestDMSSystem(unittest.TestCase):
         self.assertEqual(st_awake['drowsy_progress'], 0, "Progres harus langsung 0 saat mata terbuka")
         self.assertEqual(st_awake['drowsy_score'], 0.0, "Skor harus langsung 0.0 saat mata terbuka")
         self.assertEqual(st_awake['status_label'], 'TERJAGA')
+
+    def test_11_distraction_does_not_trigger_drowsiness(self):
+        """Memastikan menunduk, menoleh, menguap, dan kedip 1 mata tidak salah jadi alarm KANTUK."""
+        from dms_core.detector import FaceLandmarkDetector
+        from dms_core.classifier import DrowsinessClassifier
+        from dms_core.tracker import DrowsinessTracker
+
+        det = FaceLandmarkDetector()
+        clf = DrowsinessClassifier(model_path=os.path.join(ROOT_DIR, 'models', 'trained_model.joblib'))
+
+        # 1. Distraksi menunduk dengan mata terbuka (snapshot asli kasus user)
+        down_snap = os.path.join(ROOT_DIR, 'app', 'static', 'snapshots', 'alert_drv2_kantuk_20261220_130509_421.jpg')
+        if os.path.exists(down_snap):
+            r = det.process_frame(cv2.imread(down_snap))
+            pr = clf.predict(r)
+            self.assertTrue(r['face_detected'])
+            self.assertGreater(r['pitch'], 12.0)
+            self.assertLess(abs(r['roll']), 15.0)
+            self.assertFalse(pr['is_drowsy'], "Menunduk dengan mata terbuka tidak boleh diprediksi MENGANTUK")
+
+            trk = DrowsinessTracker(drowsy_consec_frames=10, distraction_consec_frames=5, pitch_threshold=18.0)
+            for _ in range(6):
+                st = trk.update(r, pr)
+            self.assertTrue(st['is_alarm_active'])
+            self.assertEqual(st['alarm_type'], 'TIDAK_FOKUS')
+
+        # 2. Menguap tidak boleh salah jadi KANTUK meski mata menyempit
+        yawn_snap = os.path.join(ROOT_DIR, 'app', 'static', 'snapshots', 'alert_drv2_kantuk_20261112_193254_429.jpg')
+        if os.path.exists(yawn_snap):
+            r = det.process_frame(cv2.imread(yawn_snap))
+            pr = clf.predict(r)
+            self.assertTrue(pr['is_yawning'])
+            self.assertFalse(pr['is_drowsy'])
+            self.assertEqual(pr['status'], 'MENGUAP')
+
+        # 3. Kondisi benar-benar tidur harus tetap terdeteksi MENGANTUK + grace window saat drop sesaat
+        sleep_snap = os.path.join(ROOT_DIR, 'app', 'static', 'snapshots', 'alert_drv2_kantuk_20261220_130419_780.jpg')
+        if os.path.exists(sleep_snap):
+            r = det.process_frame(cv2.imread(sleep_snap))
+            pr = clf.predict(r)
+            self.assertTrue(pr['is_drowsy'])
+            trk = DrowsinessTracker(drowsy_consec_frames=5, distraction_consec_frames=18)
+            for _ in range(5):
+                st = trk.update(r, pr)
+            self.assertTrue(st['is_alarm_active'])
+            self.assertEqual(st['alarm_type'], 'KANTUK')
+            # 2 frame drop-out tidak boleh memutus active_incident
+            st_drop = trk.update({'face_detected': False}, clf.predict({'face_detected': False}))
+            self.assertEqual(trk.active_incident, 'kantuk')
+            self.assertEqual(st_drop['event_phase'], 'ongoing')
+            trk.reset()
+            self.assertIsNone(trk.active_incident)
+            self.assertEqual(trk.closed_eyes_frames, 0)
+
+    def test_12_robust_detection_lowlight_and_profile(self):
+        """Memastikan multi-pass detector mendeteksi wajah pada cahaya sangat gelap dan profil samping."""
+        from dms_core.detector import FaceLandmarkDetector
+
+        det = FaceLandmarkDetector()
+        sample = os.path.join(ROOT_DIR, 'app', 'static', 'snapshots', 'alert_drv2_kantuk_20261102_194754_481.jpg')
+        if os.path.exists(sample):
+            img = cv2.imread(sample)
+            dark = np.clip(img.astype(np.float32) * 0.15, 0, 255).astype(np.uint8)
+            res_dark = det.process_frame(dark)
+            self.assertTrue(res_dark['face_detected'], "Wajah pada frame sangat gelap harus tetap terdeteksi")
+
+        for fname in ['kaggle_alert_50.jpg', 'kaggle_alert_151.jpg']:
+            fpath = os.path.join(ROOT_DIR, 'dataset', 'raw_images', 'TERJAGA', fname)
+            if os.path.exists(fpath):
+                res_prof = det.process_frame(cv2.imread(fpath))
+                self.assertTrue(res_prof['face_detected'], f"Wajah profil samping {fname} harus terdeteksi")
 
 if __name__ == '__main__':
     unittest.main()
