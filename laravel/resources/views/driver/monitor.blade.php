@@ -2,7 +2,7 @@
 @section('title', 'Monitoring Pengemudi Real-Time - DriveSafe DMS')
 
 @section('content')
-<div class="space-y-6">
+<div>
     <!-- Hero / Layar Persiapan Kamera -->
     <section id="welcomeSection" class="ds-card overflow-hidden p-6 sm:p-10 lg:p-12 ds-enter">
         <div class="max-w-2xl space-y-5">
@@ -33,9 +33,9 @@
     </section>
 
     <!-- ====== BAGIAN KAMERA (tersembunyi sampai tombol Aktifkan Kamera diklik) ====== -->
-    <div id="cameraSection" class="hidden space-y-4">
+    <div id="cameraSection" class="hidden space-y-3">
     <!-- Header Ringkasan Status & Kontrol Kamera -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3.5 border-b gap-3" style="border-color: var(--p-line);">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b gap-3" style="border-color: var(--p-line);">
         <div class="min-w-0">
             <h1 class="text-xl sm:text-2xl font-heading font-bold tracking-tight flex items-center gap-2.5" style="color: var(--p-ink);">
                 <span>Pemantauan Kamera</span>
@@ -51,8 +51,8 @@
 
         <div class="flex flex-wrap items-center gap-2">
             <!-- Audio Alarm Toggle -->
-            <button id="toggleAudioBtn" type="button" onclick="toggleAudio()" class="ds-btn ds-btn-secondary ds-btn-sm">
-                <svg id="audioIcon" class="w-4 h-4" style="color: var(--p-action);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+            <button id="toggleAudioBtn" type="button" onclick="toggleAudio()" aria-pressed="true" class="ds-btn ds-btn-secondary ds-btn-sm">
+                <svg id="audioIcon" class="w-4 h-4 shrink-0" style="color: var(--p-action);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
                 </svg>
                 <span id="audioText">Audio: AKTIF</span>
@@ -167,7 +167,6 @@
     }
     /* Canvas mengisi tile tanpa mengubah rasio gambar */
     .cam-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: var(--cam-fit, contain); }
-    .is-main .make-main-btn { display: none; }
 
     /* Isi panel detail bisa di-scroll di dalam tile */
     .detail-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px; background: var(--ds-bg2, #F8FAFC); }
@@ -265,7 +264,7 @@
         background: var(--ds-card, #fff); padding: 12px; box-sizing: border-box;
         width: 100vw; height: 100vh; height: 100dvh;
         border-radius: 0; border: 0; overflow: hidden;
-        margin: 0 !important;   /* cegah margin dari space-y-6 induknya */
+        margin: 0 !important;   /* cegah margin dari space-y-3 induknya */
     }
     #cameraCluster.fs-on .cluster-grid {
         display: flex; flex-direction: row; gap: 12px;
@@ -282,7 +281,6 @@
         scroll-snap-align: start; scroll-snap-stop: always;
         border-radius: 12px;
     }
-    #cameraCluster.fs-on .make-main-btn { display: none; }
     #cameraCluster.fs-on .fs-nav {
         display: flex; flex: none; align-items: center; justify-content: center; gap: 14px;
     }
@@ -321,10 +319,13 @@
                         style="background-color: var(--p-action-soft); border-color: rgba(var(--p-action-rgb), 0.25); color: var(--p-action);">
                     + Tambah Kamera <span id="addCamCount" class="tabular-nums font-medium"></span>
                 </button>
-                <button type="button" id="swapBtn" onclick="swapCameras()"
-                        class="h-9 px-3 bg-white hover:bg-slate-50 text-xs font-semibold rounded-[10px] border transition cursor-pointer"
-                        style="border-color: var(--p-line); color: var(--p-ink);">
-                    &#8646; Tukar Utama
+                <button type="button" id="swapBtn" onclick="swapCameras()" title="Putar kamera berikutnya menjadi tampilan utama"
+                        class="h-9 px-3 inline-flex items-center gap-1.5 text-xs font-semibold rounded-[10px] border transition cursor-pointer hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+                        style="background-color: var(--p-card); border-color: var(--p-line); color: var(--p-ink);">
+                    <svg class="w-3.5 h-3.5 shrink-0" style="color: var(--p-muted);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                    </svg>
+                    <span>Tukar Utama</span>
                 </button>
             </div>
         </div>
@@ -337,10 +338,7 @@
                     <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-2">
                         <span id="streamIndicator" class="w-2 h-2 rounded-full bg-slate-400"></span> Kamera Pengemudi
                     </span>
-                    <span class="flex items-center gap-2">
-                        <span id="modelBadge" class="hidden"></span>
-                        <button type="button" onclick="makeMain(this.closest('.cam-tile'))" class="make-main-btn text-[11px] font-semibold hover:underline cursor-pointer" style="color: var(--p-action);">Jadikan utama</button>
-                    </span>
+                    <span id="modelBadge" class="hidden"></span>
                 </div>
 
                 <div class="tile-view">
@@ -412,7 +410,6 @@
             <section id="tileObject" class="cam-tile is-thumb" data-slot="s2" data-title="Kamera Objek" aria-label="Kamera Objek">
                 <div class="tile-head bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Kamera Objek</span>
-                    <button type="button" onclick="makeMain(this.closest('.cam-tile'))" class="make-main-btn text-[11px] font-semibold hover:underline cursor-pointer" style="color: var(--p-action);">Jadikan utama</button>
                 </div>
                 <div class="tile-controls px-3 py-2 border-b border-slate-200 flex flex-wrap items-center gap-2">
                     <label for="objCamSelect" class="sr-only">Pilih kamera objek</label>
@@ -453,7 +450,6 @@
             <section id="tileDetail" class="cam-tile is-thumb" data-slot="s3" data-title="Status Deteksi" aria-label="Status Deteksi">
                 <div class="tile-head bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Status Deteksi</span>
-                    <button type="button" onclick="makeMain(this.closest('.cam-tile'))" class="make-main-btn text-[11px] font-semibold hover:underline cursor-pointer" style="color: var(--p-action);">Jadikan utama</button>
                 </div>
                 <div class="detail-body space-y-3">
                     <!-- Kartu Status Utama -->
@@ -626,8 +622,10 @@
                             <label><input type="radio" name="stFit" value="contain" data-k="camera.fit">Muat utuh</label>
                             <label><input type="radio" name="stFit" value="cover" data-k="camera.fit">Isi penuh (potong tepi)</label>
                         </div>
-                        <label class="st-row"><span><b>Cerminkan kamera pengemudi</b><small>Seperti cermin: kiri-kanan dibalik.</small></span>
+                        <label class="st-row"><span><b>Mode cermin (Mirror)</b><small>Aktifkan agar gerakan kanan&ndash;kiri tampil seperti kaca cermin.</small></span>
                             <input type="checkbox" class="st-switch" data-k="camera.mirror"></label>
+                        <label class="st-row"><span><b>Kamera bawaan sudah mirror</b><small>Aktifkan jika webcam perangkat Anda otomatis membalik tampilan bawaan.</small></span>
+                            <input type="checkbox" class="st-switch" data-k="camera.hardwareMirrored"></label>
                         <label class="st-row"><span><b>Overlay status di atas video</b><small>Label status dan arah pandangan.</small></span>
                             <input type="checkbox" class="st-switch" data-k="camera.overlay"></label>
                         <label class="st-row"><span><b>Tampilkan panel Status &amp; Metrik</b><small>Matikan agar hanya kamera yang tampil.</small></span>
@@ -848,7 +846,6 @@
     const toggleCamBtn = document.getElementById('toggleCamBtn');
     const toggleCamIcon = document.getElementById('toggleCamIcon');
     const toggleCamText = document.getElementById('toggleCamText');
-    const requestPermBtn = document.getElementById('requestPermBtn');
     const camStatusBadge = document.getElementById('camStatusBadge');
     const camStatusIcon = document.getElementById('camStatusIcon');
     const camDetailText = document.getElementById('camDetailText');
@@ -880,6 +877,7 @@
     const distractScoreBar = document.getElementById('distractScoreBar');
 
     let consecNoFaceFrames = 0;
+    let pendingTrackerReset = false;
 
     // Web Audio Synthesizer
     async function initAudioContext() {
@@ -950,12 +948,22 @@
 
     const AUDIO_BTN_ON  = "ds-btn ds-btn-secondary ds-btn-sm";
     const AUDIO_BTN_OFF = "ds-btn ds-btn-danger-soft ds-btn-sm";
+    const AUDIO_SVG_ON  = '<path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>';
+    const AUDIO_SVG_OFF = '<path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>';
 
     function setAudioUi() {
         const text = document.getElementById('audioText');
         const btn = document.getElementById('toggleAudioBtn');
+        const icon = document.getElementById('audioIcon');
         if (text) text.innerText = 'Audio: ' + (isAudioEnabled ? 'AKTIF' : 'SENYAP');
-        if (btn) btn.className = isAudioEnabled ? AUDIO_BTN_ON : AUDIO_BTN_OFF;
+        if (btn) {
+            btn.className = isAudioEnabled ? AUDIO_BTN_ON : AUDIO_BTN_OFF;
+            btn.setAttribute('aria-pressed', isAudioEnabled ? 'true' : 'false');
+        }
+        if (icon) {
+            icon.innerHTML = isAudioEnabled ? AUDIO_SVG_ON : AUDIO_SVG_OFF;
+            icon.style.color = isAudioEnabled ? 'var(--p-action)' : 'currentColor';
+        }
     }
 
     function testAlarm() {
@@ -1062,6 +1070,8 @@
 
             // Update daftar kamera setelah izin diperoleh (nama perangkat akan muncul)
             await enumerateCameras();
+            syncCanvasDimensions();
+            pendingTrackerReset = true;
 
             // Mulai render loop kanvas kontinu (30-60 FPS) dengan anotasi landmark stabil
             if (animFrameId) cancelAnimationFrame(animFrameId);
@@ -1154,6 +1164,22 @@
         }
     }
 
+    function syncCanvasDimensions() {
+        const vw = (videoEl && videoEl.videoWidth) ? videoEl.videoWidth : 640;
+        const vh = (videoEl && videoEl.videoHeight) ? videoEl.videoHeight : 480;
+        const targetW = 640;
+        const targetH = Math.max(240, Math.round(targetW * (vh / vw)));
+        if (captureCanvas.width !== targetW || captureCanvas.height !== targetH) {
+            captureCanvas.width = targetW;
+            captureCanvas.height = targetH;
+        }
+        if (displayCanvas.width !== targetW || displayCanvas.height !== targetH) {
+            displayCanvas.width = targetW;
+            displayCanvas.height = targetH;
+        }
+        return { targetW, targetH };
+    }
+
     // Render loop kontinu kamera pengemudi (30-60 FPS) dengan anotasi landmark & bounding box stabil (anti-flicker)
     function renderDriverCanvas() {
         if (!currentStream || !videoEl || videoEl.paused || videoEl.ended) {
@@ -1161,16 +1187,25 @@
             return;
         }
 
+        const { targetW, targetH } = syncCanvasDimensions();
+        const flipDisplay = (!!cfg.camera.mirror !== !!cfg.camera.hardwareMirrored);
+
         displayCtx.save();
-        if (cfg.camera.mirror) {
-            displayCtx.translate(640, 0);
+        if (flipDisplay) {
+            displayCtx.translate(targetW, 0);
             displayCtx.scale(-1, 1);
         }
-        displayCtx.drawImage(videoEl, 0, 0, 640, 480);
+        displayCtx.drawImage(videoEl, 0, 0, targetW, targetH);
+        displayCtx.restore();
 
-        // Jika wajah terdeteksi dan masih segar (< 1.5 detik), render landmark mata & bounding box secara stabil
-        const isFresh = lastFaceData && (Date.now() - lastFaceDetectedTime < 1500);
+        // Gambar landmark & bounding box sesuai status cfg.camera.mirror relatif terhadap koordinat non-mirror dari backend
+        const isFresh = lastFaceData && (Date.now() - lastFaceDetectedTime < 750);
         if (isFresh && smoothedBbox) {
+            displayCtx.save();
+            if (cfg.camera.mirror) {
+                displayCtx.translate(targetW, 0);
+                displayCtx.scale(-1, 1);
+            }
             // Gambar titik hijau pada mata
             displayCtx.fillStyle = "#10B981";
             if (smoothedLeftEye) {
@@ -1193,36 +1228,37 @@
             displayCtx.lineWidth = 2.5;
             displayCtx.strokeStyle = lastFaceData.is_alarm_active ? "#EF4444" : "#10B981";
             displayCtx.strokeRect(x1, y1, x2 - x1, y2 - y1);
-        } else if (consecNoFaceFrames > 3 && (!lastFaceData || !lastFaceData.is_alarm_active)) {
-            // Panduan saat posisi wajah hilang sejenak
+            displayCtx.restore();
+        }
+
+        // Teks panduan & banner digambar setelah restore agar tidak ikut terbalik saat mode cermin aktif
+        if (!(isFresh && smoothedBbox) && consecNoFaceFrames > 3 && (!lastFaceData || !lastFaceData.is_alarm_active)) {
             displayCtx.fillStyle = "rgba(0, 0, 0, 0.65)";
-            displayCtx.fillRect(100, 200, 440, 80);
+            displayCtx.fillRect((targetW - 440) / 2, (targetH - 80) / 2, 440, 80);
             displayCtx.fillStyle = "#F59E0B";
             displayCtx.font = "bold 16px sans-serif";
             displayCtx.textAlign = "center";
-            displayCtx.fillText("Mencari Posisi Wajah Pengemudi...", 320, 235);
+            displayCtx.fillText("Mencari Posisi Wajah Pengemudi...", targetW / 2, targetH / 2 - 5);
             displayCtx.fillStyle = "#E2E8F0";
             displayCtx.font = "12px sans-serif";
-            displayCtx.fillText("Pastikan wajah menghadap lurus ke depan jalan", 320, 260);
+            displayCtx.fillText("Pastikan wajah terlihat dan pencahayaan cukup", targetW / 2, targetH / 2 + 20);
             displayCtx.textAlign = "left";
         }
 
         // Banner Visual Merah jika Alarm Aktif
         if (lastFaceData && lastFaceData.is_alarm_active && cfg.alerts.banner && cfg.events[lastFaceData.alarm_type || 'BAHAYA'] !== false) {
             displayCtx.fillStyle = "rgba(220, 38, 38, 0.85)";
-            displayCtx.fillRect(0, 0, 640, 50);
+            displayCtx.fillRect(0, 0, targetW, 50);
             displayCtx.fillStyle = "#FFFFFF";
             displayCtx.font = "bold 16px sans-serif";
             displayCtx.fillText("! " + (lastFaceData.alarm_message || "PERINGATAN BAHAYA"), 20, 32);
         }
 
-        displayCtx.restore();
-
         // Hitung FPS tampilan visual
         fpsFrames++;
         const now = Date.now();
         if (now - lastFpsTime >= 1000) {
-            fpsCounter.innerText = `FPS: ${fpsFrames} | Resolusi: 640x480`;
+            fpsCounter.innerText = `FPS: ${fpsFrames} | Resolusi: ${targetW}x${targetH}`;
             fpsFrames = 0;
             lastFpsTime = now;
         }
@@ -1242,9 +1278,18 @@
 
         isProcessing = true;
         try {
-            // Gambar frame video ke canvas offscreen
-            captureCtx.drawImage(videoEl, 0, 0, 640, 480);
-            const dataUrl = captureCanvas.toDataURL('image/jpeg', 0.60);
+            const { targetW, targetH } = syncCanvasDimensions();
+            // Normalisasi frame ke ruang non-mirror agar arah yaw (Menoleh Kanan/Kiri) & bukti snapshot selalu akurat
+            captureCtx.save();
+            if (cfg.camera.hardwareMirrored) {
+                captureCtx.translate(targetW, 0);
+                captureCtx.scale(-1, 1);
+            }
+            captureCtx.drawImage(videoEl, 0, 0, targetW, targetH);
+            captureCtx.restore();
+            const dataUrl = captureCanvas.toDataURL('image/jpeg', 0.78);
+            const shouldReset = pendingTrackerReset;
+            pendingTrackerReset = false;
 
             // Kirim frame ke endpoint /driver/process_frame
             const res = await fetch("{{ route('driver.process_frame') }}", {
@@ -1255,7 +1300,8 @@
                 },
                 body: JSON.stringify({
                     image: dataUrl,
-                    driver_id: {{ Auth::id() }}
+                    driver_id: {{ Auth::id() }},
+                    reset: shouldReset
                 })
             });
 
@@ -1350,25 +1396,29 @@
         let poseClass = "text-[10px] text-slate-400";
         let poseDesc = "Menghadap lurus ke depan";
 
-        if (isGazeForward && Math.abs(yaw) < 35 && pitch < 25) {
+        if (isGazeForward && Math.abs(yaw) < 32 && pitch < 18 && pitch > -18) {
             poseDirection = "Fokus Depan";
             poseDesc = "Mata fokus menatap jalan ke depan";
             poseClass = "text-[10px] text-emerald-400 font-medium";
-        } else if (yaw > 25) {
+        } else if (yaw >= 23) {
             poseDirection = "Menoleh Kanan";
             poseDesc = "Pengemudi menoleh ke kanan";
             poseClass = "text-[10px] text-amber-400 font-medium";
-        } else if (yaw < -25) {
+        } else if (yaw <= -23) {
             poseDirection = "Menoleh Kiri";
             poseDesc = "Pengemudi menoleh ke kiri";
             poseClass = "text-[10px] text-amber-400 font-medium";
-        } else if (pitch > 22) {
+        } else if (pitch >= 18) {
             poseDirection = "Menunduk";
             poseDesc = "Pengemudi menunduk / melihat ke bawah";
             poseClass = "text-[10px] text-amber-400 font-medium";
-        } else if (pitch < -20) {
+        } else if (pitch <= -18) {
             poseDirection = "Mendongak";
             poseDesc = "Pengemudi mendongak ke atas";
+            poseClass = "text-[10px] text-amber-400 font-medium";
+        } else if (!isGazeForward) {
+            poseDirection = "Tidak Fokus";
+            poseDesc = "Pandangan mata beralih dari jalan";
             poseClass = "text-[10px] text-amber-400 font-medium";
         }
 
@@ -1510,6 +1560,8 @@
         });
         renderFsNav();
         updateAddBtn();
+        const swapBtn = document.getElementById('swapBtn');
+        if (swapBtn) swapBtn.disabled = slotOrder.length < 2;
     }
 
     // Jadikan tile tertentu sebagai kamera utama (tile utama lama menempati posisi tile tsb)
@@ -1520,9 +1572,10 @@
         applySlots();
     }
 
-    // Tombol "Tukar Kamera Utama": putar utama -> CAM 2 -> CAM 3 -> kembali
+    // Tombol "Tukar Utama": putar seluruh slot kamera yang aktif ke slot utama secara berurutan
     function swapCameras() {
-        slotOrder = [slotOrder[1], slotOrder[2], slotOrder[0]];
+        if (slotOrder.length < 2) return;
+        slotOrder.push(slotOrder.shift());
         applySlots();
         if (isFsOn()) fsGoTo(0, true);
     }
@@ -1734,10 +1787,7 @@ function toggleClusterFullscreen() {
             '<div class="tile-head bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">' +
                 '<span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">' +
                     '<span class="x-dot w-2 h-2 rounded-full bg-slate-400"></span>' + title + '</span>' +
-                '<span class="flex items-center gap-3">' +
-                    '<button type="button" class="make-main-btn text-[11px] font-semibold text-blue-700 hover:underline cursor-pointer" onclick="makeMain(this.closest(\'.cam-tile\'))">Jadikan utama</button>' +
-                    '<button type="button" class="x-btn-del" title="Hapus kamera ini" onclick="removeExtraCamera(this.closest(\'.cam-tile\'))">&#10005; Hapus</button>' +
-                '</span>' +
+                '<button type="button" class="x-btn-del" title="Hapus kamera ini" onclick="removeExtraCamera(this.closest(\'.cam-tile\'))">&#10005; Hapus</button>' +
             '</div>' +
             '<div class="tile-controls px-3 py-2 border-b border-slate-200 flex flex-wrap items-center gap-2">' +
                 '<select class="x-select min-w-0 flex-1 bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-1.5 focus:bg-white focus:outline-none focus:border-blue-600 transition" ' +
@@ -1836,7 +1886,7 @@ function toggleClusterFullscreen() {
         sound:  { enabled: true, type: 'siren', volume: 0.7 },
         alerts: { banner: true, flash: true, voice: false, vibrate: true },
         events: { KANTUK: true, TIDAK_FOKUS: true, MENGUAP: true, WAJAH_HILANG: true, OBJEK_DEKAT: true },
-        camera: { layout: 'side', mainCam: 'driver', fit: 'contain', mirror: false, overlay: true, showDetail: true }
+        camera: { layout: 'side', mainCam: 'driver', fit: 'contain', mirror: false, hardwareMirrored: true, overlay: true, showDetail: true }
     };
     const settingsModal = document.getElementById('settingsModal');
     const alertFlash = document.getElementById('alertFlash');
@@ -1851,6 +1901,17 @@ function toggleClusterFullscreen() {
             Object.keys(out).forEach(g => Object.keys(out[g]).forEach(k => {
                 if (saved[g] && saved[g][k] !== undefined) out[g][k] = saved[g][k];
             }));
+            // Migrasi orientasi kamera v2: normal (non-mirror) saat mirror=false, cermin saat mirror=true
+            if (!saved._mirrorResetV2) {
+                out.camera.mirror = false;
+                out.camera.hardwareMirrored = true;
+                out._mirrorResetV2 = true;
+                try { localStorage.setItem(CFG_KEY, JSON.stringify(out)); } catch (e) {}
+            } else {
+                out._mirrorResetV2 = true;
+            }
+        } else {
+            out._mirrorResetV2 = true;
         }
         out.theme = window.dsReadTheme ? window.dsReadTheme() : { mode: 'light', accent: 'blue' };
         return out;
@@ -1861,7 +1922,7 @@ function toggleClusterFullscreen() {
         return mergeCfg(saved);
     })();
     function saveCfg() {
-        try { const c = Object.assign({}, cfg); delete c.theme; localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {}
+        try { const c = Object.assign({}, cfg); delete c.theme; c._mirrorResetV2 = true; localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {}
     }
 
     // ----- Suara kustom -----
@@ -1981,10 +2042,12 @@ function toggleClusterFullscreen() {
             else if (el.type === 'range') el.value = Math.round(v * (+el.dataset.scale || 1));
             else el.value = v;
         });
-        document.getElementById('stCustomWrap').style.display = (cfg.sound.type === 'custom') ? 'flex' : 'none';
-        stVolText.innerText = Math.round(cfg.sound.volume * 100) + '%';
-        stCustomName.innerText = customName || 'Belum ada file dipilih';
-        document.getElementById('stThemeNote').style.display = window.__dsThemeFallback ? 'block' : 'none';
+        const customWrap = document.getElementById('stCustomWrap');
+        if (customWrap) customWrap.style.display = (cfg.sound.type === 'custom') ? 'flex' : 'none';
+        if (stVolText) stVolText.innerText = Math.round(cfg.sound.volume * 100) + '%';
+        if (stCustomName) stCustomName.innerText = customName || 'Belum ada file dipilih';
+        const themeNote = document.getElementById('stThemeNote');
+        if (themeNote) themeNote.style.display = window.__dsThemeFallback ? 'block' : 'none';
     }
     function onSettingEvent(e) {
         const el = e.target.closest ? e.target.closest('[data-k]') : null;
@@ -1997,6 +2060,12 @@ function toggleClusterFullscreen() {
         else v = el.value;
         cfgSet(el.dataset.k, v);
         saveCfg();
+        if (el.dataset.k === 'camera.hardwareMirrored') {
+            smoothedBbox = null;
+            smoothedLeftEye = null;
+            smoothedRightEye = null;
+            pendingTrackerReset = true;
+        }
         applySettings(el.dataset.k);
         if (el.type === 'range') stVolText.innerText = Math.round(cfg.sound.volume * 100) + '%'; else syncSettingsUi();
     }
@@ -2018,6 +2087,7 @@ function toggleClusterFullscreen() {
         cfg = mergeCfg(null);
         cfg.theme = { mode: 'light', accent: 'blue' };
         saveCfg();
+        if (window.dsApplyTheme) window.dsApplyTheme(cfg.theme.mode, cfg.theme.accent, true);
         try { localStorage.removeItem(CUSTOM_SND_KEY); } catch (e) {}
         customAudio = null; customName = '';
         applySettings();
