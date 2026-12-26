@@ -48,7 +48,7 @@ LABEL_MAPPING = {
     '2': 'MENGUAP'
 }
 
-def extract_features_from_images(source_dir=None, output_csv=None):
+def extract_features_from_images(source_dir=None, output_csv=None, append=False):
     """
     Mengekstrak 10 vektor fitur geometris MediaPipe dari kumpulan foto wajah
     dan menyimpannya ke dataset/dataset_features.csv untuk melatih model AI.
@@ -82,10 +82,11 @@ def extract_features_from_images(source_dir=None, output_csv=None):
     # Inisialisasi detector
     detector = FaceLandmarkDetector()
 
-    # Siapkan file CSV
+    # Siapkan file CSV (default overwrite agar tidak menumpuk duplikat saat dijalankan ulang)
     os.makedirs(os.path.dirname(output_csv), exist_ok=True)
-    file_exists = os.path.exists(output_csv)
-    csv_file = open(output_csv, mode='a', newline='', encoding='utf-8')
+    mode = 'a' if append else 'w'
+    file_exists = os.path.exists(output_csv) and append
+    csv_file = open(output_csv, mode=mode, newline='', encoding='utf-8')
     writer = csv.writer(csv_file)
 
     if not file_exists or os.path.getsize(output_csv) == 0:
@@ -120,10 +121,11 @@ def extract_features_from_images(source_dir=None, output_csv=None):
             continue
 
         folder_path = os.path.join(source_dir, folder_name)
-        image_files = []
-        for ext in VALID_EXTENSIONS:
-            image_files.extend(glob.glob(os.path.join(folder_path, f'*{ext}')))
-            image_files.extend(glob.glob(os.path.join(folder_path, f'*{ext.upper()}')))
+        image_files = sorted([
+            os.path.join(folder_path, fname)
+            for fname in os.listdir(folder_path)
+            if fname.lower().endswith(VALID_EXTENSIONS)
+        ])
 
         print(f"\n[*] Memproses folder '{folder_name}' -> Label: {target_label} ({len(image_files)} foto ditemukan)")
 
@@ -167,7 +169,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Ekstrak fitur wajah dari kumpulan foto ke CSV training DMS")
     parser.add_argument('--dir', type=str, default=None, help="Path ke folder foto (default: dataset/raw_images)")
     parser.add_argument('--csv', type=str, default=None, help="Path ke file output CSV")
+    parser.add_argument('--append', action='store_true', help="Tambahkan ke CSV yang ada tanpa menimpa")
     args = parser.parse_args()
 
-    extract_features_from_images(args.dir, args.csv)
+    extract_features_from_images(args.dir, args.csv, append=args.append)
 

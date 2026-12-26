@@ -49,8 +49,10 @@ def train_model(model_type='rf', csv_path=None):
     # 2. Inisialisasi Model
     if model_type == 'rf':
         clf = RandomForestClassifier(
-            n_estimators=100,
-            max_depth=10,
+            n_estimators=150,
+            max_depth=12,
+            min_samples_leaf=2,
+            class_weight='balanced',
             random_state=42,
             n_jobs=-1
         )
@@ -77,6 +79,9 @@ def train_model(model_type='rf', csv_path=None):
     # 3. Proses Training
     print(f"\n[*] Sedang melatih {model_name}...")
     clf.fit(X_train, y_train)
+    # Set n_jobs=1 sebelum ekspor agar inferensi real-time single-frame bebas overhead thread-pool
+    if hasattr(clf, 'n_jobs'):
+        clf.n_jobs = 1
     print("[+] Pelatihan selesai!")
 
     # 4. Evaluasi Model pada Data Uji

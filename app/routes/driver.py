@@ -3,6 +3,7 @@ import cv2
 import time
 import json
 import base64
+import threading
 from datetime import datetime
 import numpy as np
 from flask import Blueprint, render_template, Response, jsonify, request, current_app, redirect, url_for, flash
@@ -19,6 +20,7 @@ detector = None
 classifier = None
 tracker = None
 alert_manager = None
+dms_lock = threading.Lock()
 latest_status = {
     'face_detected': False,
     'status_label': 'STANDBY',
@@ -42,17 +44,19 @@ def generate_incident_note(alert_type, detection_res, tracker):
         ear = detection_res.get('ear_avg', 0.0)
         return f"Mata terpejam rapat (Nilai EAR: {ear:.2f})"
     elif alert_type == 'tidak_fokus':
+        if tracker and getattr(tracker, 'alarm_type', None) == 'WAJAH_HILANG':
+            return "Wajah pengemudi tidak terdeteksi kamera"
         direction = tracker.last_direction if (tracker and hasattr(tracker, 'last_direction')) else 'Samping'
         yaw = detection_res.get('yaw', 0.0)
         pitch = detection_res.get('pitch', 0.0)
         if 'Bawah' in direction:
-            return f"Kepala menunduk ke bawah (Sudut Pitch: {pitch:.1f}°)"
+            return f"Kepala menunduk ke bawah (Sudut Pitch: +{abs(pitch):.1f}°)"
         elif direction == 'Kanan':
             return f"Menoleh ke arah kanan (Sudut Yaw: +{abs(yaw):.1f}°)"
         elif direction == 'Kiri':
             return f"Menoleh ke arah kiri (Sudut Yaw: -{abs(yaw):.1f}°)"
         else:
-            return f"Pandangan beralih dari jalan ({direction})"
+            return "Pandangan mata beralih dari jalan"
     elif alert_type == 'menguap':
         mar = detection_res.get('mar', 0.0)
         return f"Bukaan mulut lebar / menguap (Nilai MAR: {mar:.2f})"
@@ -77,10 +81,10 @@ def init_dms_engine(app):
             mar_thresh=app.config['MAR_THRESHOLD']
         )
         tracker = DrowsinessTracker(
-            drowsy_consec_frames=app.config.get('DROWSY_CONSEC_FRAMES', 7),
-            distraction_consec_frames=app.config.get('DISTRACTION_CONSEC_FRAMES', 20),
-            yaw_threshold=app.config.get('YAW_THRESHOLD', 25.0),
-            pitch_threshold=app.config.get('PITCH_THRESHOLD', 22.0)
+            drowsy_consec_frames=app.config.get('DROWSY_CONSEC_FRAMES', 10),
+            distraction_consec_frames=app.config.get('DISTRACTION_CONSEC_FRAMES', 18),
+            yaw_threshold=app.config.get('YAW_THRESHOLD', 23.0),
+            pitch_threshold=app.config.get('PITCH_THRESHOLD', 18.0)
         )
         alert_manager = AlertManager(snapshots_dir=app.config['SNAPSHOTS_DIR'])
 
@@ -141,14 +145,18 @@ def process_frame():
         if frame is None:
             return jsonify({'error': 'Gagal decode gambar'}), 400
 
-        # Deteksi landmark wajah & mata
-        detection_res = detector.process_frame(frame)
+        with dms_lock:
+            if data.get('reset'):
+                tracker.reset()
 
-        # Inferensi model
-        pred_res = classifier.predict(detection_res)
+            # Deteksi landmark wajah & mata
+            detection_res = detector.process_frame(frame)
 
-        # Update tracker durasi
-        track_status = tracker.update(detection_res, pred_res)
+            # Inferensi model
+            pred_res = classifier.predict(detection_res)
+
+            # Update tracker durasi
+            track_status = tracker.update(detection_res, pred_res)
 
         # Simpan log jika ada event bahaya (Smart Lifecycle: 1 snapshot di onset + durasi akumulatif)
         phase = track_status.get('event_phase')
@@ -203,7 +211,9 @@ def process_frame():
             'pitch': detection_res.get('pitch', 0.0),
             'roll': detection_res.get('roll', 0.0),
             'gaze_h': detection_res.get('gaze_h', 0.50),
+            'gaze_v': detection_res.get('gaze_v', 0.50),
             'is_gaze_forward': detection_res.get('is_gaze_forward', True),
+            'detection_pass': detection_res.get('detection_pass', 0),
             'is_alarm_active': track_status['is_alarm_active'],
             'alarm_type': track_status['alarm_type'],
             'alarm_message': track_status['alarm_message'],
@@ -244,12 +254,12 @@ def generate_frames(driver_id, app):
             if not success:
                 break
 
-            frame = cv2.flip(frame, 1)
             h, w = frame.shape[:2]
 
-            detection_res = detector.process_frame(frame)
-            pred_res = classifier.predict(detection_res)
-            track_status = tracker.update(detection_res, pred_res)
+            with dms_lock:
+                detection_res = detector.process_frame(frame)
+                pred_res = classifier.predict(detection_res)
+                track_status = tracker.update(detection_res, pred_res)
 
             latest_status.update({
                 'face_detected': detection_res.get('face_detected', False),
