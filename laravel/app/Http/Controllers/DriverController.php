@@ -77,7 +77,8 @@ class DriverController extends Controller
         try {
             $response = Http::timeout(6.0)->post('http://127.0.0.1:5000/driver/process_frame', [
                 'image' => $imageData,
-                'driver_id' => $driverId
+                'driver_id' => $driverId,
+                'reset' => $request->boolean('reset', false),
             ]);
 
             if ($response->successful()) {
