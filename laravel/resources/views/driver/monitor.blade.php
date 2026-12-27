@@ -2177,8 +2177,19 @@ const tutTrack = document.getElementById('tutorialTrack');
 
     // ===== Kamera Deteksi Objek (COCO-SSD, berjalan langsung di browser) =====
     const OBJ_LABELS = { person: 'Orang', bicycle: 'Sepeda', car: 'Mobil', motorcycle: 'Motor', bus: 'Bus', truck: 'Truk' };
-    const OBJ_NEAR = 0.55;      // tinggi objek > 55% tinggi layar = DEKAT (ubah untuk kalibrasi)
-    const OBJ_MID = 0.30;       // 30% - 55% = SEDANG, di bawahnya = JAUH
+        // Batas rasio (tinggi kotak / tinggi frame) per jenis objek. Nilai awal, sesuaikan lewat uji lapangan.
+    const OBJ_ZONES = {
+        person:     { near: 0.60, mid: 0.35 },
+        bicycle:    { near: 0.50, mid: 0.28 },
+        motorcycle: { near: 0.50, mid: 0.28 },
+        car:        { near: 0.45, mid: 0.25 },
+        bus:        { near: 0.65, mid: 0.40 },
+        truck:      { near: 0.65, mid: 0.40 }
+    };
+    function objZone(cls, ratio) {
+        const z = OBJ_ZONES[cls];
+        return ratio > z.near ? 'DEKAT' : (ratio > z.mid ? 'SEDANG' : 'JAUH');
+    }
     const OBJ_MIN_SCORE = 0.5;  // keyakinan minimum deteksi
     const OBJ_MIN_HEIGHT = 0.05; // kotak lebih pendek dari 5% tinggi frame dianggap noise
     const TFJS_URL = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';
@@ -2316,7 +2327,7 @@ const tutTrack = document.getElementById('tutorialTrack');
                 const x = p.bbox[0], y = p.bbox[1], bw = p.bbox[2], bh = p.bbox[3];
                     if (bh / h < OBJ_MIN_HEIGHT) return;
                 const ratio = bh / h;
-                const level = ratio > OBJ_NEAR ? 'DEKAT' : (ratio > OBJ_MID ? 'SEDANG' : 'JAUH');
+                const level = objZone(p.class, ratio);
                 const color = level === 'DEKAT' ? '#EF4444' : (level === 'SEDANG' ? '#F59E0B' : '#10B981');
 
                 objCtx.lineWidth = 3;
