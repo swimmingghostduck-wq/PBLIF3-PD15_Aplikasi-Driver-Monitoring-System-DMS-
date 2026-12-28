@@ -2208,6 +2208,8 @@ const tutTrack = document.getElementById('tutorialTrack');
     const objSummary = document.getElementById('objSummary');
 
     let objModel = null, objModelPromise = null, objStream = null, objLoop = null, objBusy = false, objLastBeep = 0;
+    let objNearFrames = 0;
+    const OBJ_NEAR_FRAMES = 3;  // harus DEKAT 3 frame berturut-turut sebelum alarm
     const scriptPromises = {};
 
     function loadScriptOnce(src) {
@@ -2295,6 +2297,7 @@ const tutTrack = document.getElementById('tutorialTrack');
         if (objLoop) { clearInterval(objLoop); objLoop = null; }
         if (objStream) { objStream.getTracks().forEach(t => t.stop()); objStream = null; }
         objVideo.srcObject = null;
+        objNearFrames = 0;
         objCtx.clearRect(0, 0, objCanvas.width, objCanvas.height);
         objCanvas.classList.add('hidden');
         objStandby.classList.remove('hidden');
@@ -2349,7 +2352,8 @@ const tutTrack = document.getElementById('tutorialTrack');
             const parts = Object.keys(counts).map(k => counts[k] + ' ' + k);
             objSummary.innerText = parts.length ? parts.join(', ') : 'Tidak ada objek';
 
-            if (nearest && cfg.events.OBJEK_DEKAT !== false) {
+            objNearFrames = nearest ? objNearFrames + 1 : 0;
+            if (objNearFrames >= OBJ_NEAR_FRAMES && cfg.events.OBJEK_DEKAT !== false) {
                 const nearMsg = 'Objek terlalu dekat: ' + nearest.label + '! Kurangi kecepatan.';
                 objAlert.classList.toggle('hidden', !cfg.alerts.banner);
                 objAlertText.innerText = nearMsg;
