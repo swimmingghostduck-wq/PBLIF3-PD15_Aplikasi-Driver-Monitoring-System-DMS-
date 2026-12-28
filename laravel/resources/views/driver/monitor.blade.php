@@ -2180,6 +2180,7 @@ const tutTrack = document.getElementById('tutorialTrack');
     const OBJ_NEAR = 0.55;      // tinggi objek > 55% tinggi layar = DEKAT (ubah untuk kalibrasi)
     const OBJ_MID = 0.30;       // 30% - 55% = SEDANG, di bawahnya = JAUH
     const OBJ_MIN_SCORE = 0.5;  // keyakinan minimum deteksi
+    const OBJ_MIN_HEIGHT = 0.05; // kotak lebih pendek dari 5% tinggi frame dianggap noise
     const TFJS_URL = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';
     const COCO_URL = 'https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js';
 
@@ -2313,6 +2314,7 @@ const tutTrack = document.getElementById('tutorialTrack');
                 const label = OBJ_LABELS[p.class];
                 if (!label || p.score < OBJ_MIN_SCORE) return;
                 const x = p.bbox[0], y = p.bbox[1], bw = p.bbox[2], bh = p.bbox[3];
+                    if (bh / h < OBJ_MIN_HEIGHT) return;
                 const ratio = bh / h;
                 const level = ratio > OBJ_NEAR ? 'DEKAT' : (ratio > OBJ_MID ? 'SEDANG' : 'JAUH');
                 const color = level === 'DEKAT' ? '#EF4444' : (level === 'SEDANG' ? '#F59E0B' : '#10B981');
